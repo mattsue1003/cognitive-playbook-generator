@@ -40,7 +40,14 @@ button,input{font:inherit;color:inherit}
 .vnav a:hover{border-color:var(--ink)}
 .vnav b{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px;font-weight:700}
 .units{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--chip)}
-.units.hide,#gradeRow.hide{display:none}
+.units.hide,#gradeRow.hide,#kindBox.hide,.doms.hide{display:none}
+.kgrp{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--chip)}
+.kgrp h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700}
+.kgrp h4 i{width:12px;height:12px;border-radius:50%;flex:none}
+.kgrp h4 span{margin-left:auto;display:flex;gap:6px}
+.kgrp h4 span button{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 4px}
+.kgrp .seg button{font-size:14px;padding:6px 12px}
+.kgrp .gr{margin-bottom:8px}
 .units .seg button[aria-pressed=true]{background:#D4588F;border-color:#D4588F;color:#fff}
 .dom.wide{grid-column:1 / -1}
 .newtag{display:inline-block;font-size:11.5px;font-weight:700;background:#D4588F;color:#fff;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
@@ -184,7 +191,7 @@ button,input{font:inherit;color:inherit}
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">給誰用（說明文字會跟著換）</span><div class="seg" data-k="audience"><button data-v="elder">長輩</button><button data-v="kid">學生</button></div></div>
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">練習天數</span><div class="seg" data-k="days"><button data-v="7">7 天</button><button data-v="14">14 天</button><button data-v="21">21 天</button><button data-v="28">28 天</button></div></div>
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">每天幾題</span><div class="seg" data-k="perDay"><button data-v="1">1 題</button><button data-v="2">2 題</button><button data-v="3">3 題</button></div><p class="hint" id="perHint"></p></div>
-      <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">練習哪些能力（會輪流出現）</span><div class="doms" id="doms"></div><div class="units hide" id="unitBox"><div id="gradeRow" class="hide" style="margin-bottom:10px"><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">年級</span><div class="seg" data-k="grade"><button data-v="1">一年級</button><button data-v="2">二年級</button><button data-v="3">三年級</button><button data-v="4">四年級</button><button data-v="5">五年級</button><button data-v="6">六年級</button></div></div><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">數學單元要練哪些（可複選）</span><div class="seg" id="units"></div><p class="hint" id="unitHint"></p></div></div>
+      <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">要練什麼（會輪流出現）</span><div class="seg" data-k="pick" style="margin-bottom:10px"><button data-v="ability">從能力選</button><button data-v="task">從教案選</button></div><div id="kindBox" class="hide"></div><div class="doms" id="doms"></div><div class="units hide" id="unitBox"><div id="gradeRow" class="hide" style="margin-bottom:10px"><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">年級</span><div class="seg" data-k="grade"><button data-v="1">一年級</button><button data-v="2">二年級</button><button data-v="3">三年級</button><button data-v="4">四年級</button><button data-v="5">五年級</button><button data-v="6">六年級</button></div></div><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">數學單元要練哪些（可複選）</span><div class="seg" id="units"></div><p class="hint" id="unitHint"></p></div></div>
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">難度</span><div class="seg" data-k="level"><button data-v="grow">由淺入深</button><button data-v="1">入門</button><button data-v="2">中等</button><button data-v="3">挑戰</button></div></div>
       <button class="reroll" id="reroll" type="button">換一組題目</button>
     </section>
@@ -374,7 +381,7 @@ function makeDecks(r) {
 const VARIANTS = {
   att: ['findChar', 'findNum', 'oddRow', 'symbol', 'order'],
   mem: ['words', 'story', 'pairs', 'recog'],
-  cal: ['shop', 'serial', 'time', 'coins', 'equation', 'compare'],
+  cal: ['shop', 'serial', 'time', 'coins', 'equation', 'compare', 'chart'],
   ori: ['today', 'weekday', 'festival', 'life', 'clock'],
   lan: ['category', 'fillWord', 'idiom', 'opposite', 'measure', 'zuci', 'chain'],
   exe: ['pattern', 'steps', 'oddOne', 'match', 'pack', 'shapePat'],
@@ -723,13 +730,13 @@ function genMath(v, lv, r, ctx, T) {
   return T('', '', [], '');
 }
 
-function genTask(dom, lv, r, ctx) {
+function genTask(dom, lv, r, ctx, force) {
   if (dom === 'math') {
-    const u = ctx.draw('u_math', ctx.mathU), v = ctx.draw('v_' + u, MATH_UNITS[u].v);
+    const u = force ? force.u : ctx.draw('u_math', ctx.mathU), v = force ? force.v : ctx.draw('v_' + u, MATH_UNITS[u].v);
     const L = (MATH_UNITS[u].lvmap || [1, 2, 3])[lv - 1];
     return genMath(v, L, r, ctx, (title, guide, blocks, answer, extra = {}) => Object.assign({ dom, title, guide, blocks, answer, kind: v }, extra));
   }
-  const v = ctx.draw('v_' + dom, ctx.V[dom]);
+  const v = force ? force.v : ctx.draw('v_' + dom, ctx.V[dom]);
   const S = ctx.small;
   const T = (title, guide, blocks, answer, extra = {}) => Object.assign({ dom, title, guide, blocks, answer, kind: v }, extra);
 
@@ -863,6 +870,20 @@ function genTask(dom, lv, r, ctx) {
     }
     blocks.push({ type: 'lines', items: ['一共要付 ＿＿＿＿ 元'] });
     return T(ctx.kid ? '買東西算錢' : '買菜算錢', '幫忙算一算，買下面這些東西要花多少錢？', blocks, `${ctx.kid ? '買東西算錢' : '買菜算錢'}：合計 ${sum} 元`);
+  }
+  if (v === 'chart') { // 看長條圖回答問題
+    const WK = ['星期一', '星期二', '星期三', '星期四', '星期五'];
+    const sets = ctx.kid
+      ? [['班上同學最喜歡的水果', '人', ['蘋果', '香蕉', '西瓜', '葡萄', '芒果']], ['各班這個月借書的本數', '本', ['甲班', '乙班', '丙班', '丁班', '戊班']], ['這星期每天喝水的杯數', '杯', WK], ['同學最喜歡的運動', '人', ['躲避球', '跑步', '跳繩', '游泳', '籃球']]]
+      : [['社區活動的報名人數', '人', ['歌唱', '書法', '太極', '園藝', '槌球']], ['這星期每天散步的圈數', '圈', WK], ['菜園這星期的收成', '條', ['絲瓜', '茄子', '黃瓜', '苦瓜', '玉米']], ['大家最喜歡的水果', '人', ['香蕉', '芭樂', '木瓜', '橘子', '葡萄']]];
+    const [name, unit, all] = r.pick(sets), n = lv === 1 ? 3 : lv === 2 ? 4 : 5;
+    const labels = all === WK ? all.slice(0, n) : r.shuffle(all.slice()).slice(0, n);
+    const top = lv === 1 ? 6 : 10, values = r.shuffle(Array.from({ length: top }, (_, i) => i + 1)).slice(0, n);
+    const hi = values.indexOf(Math.max(...values)), lo = values.indexOf(Math.min(...values)), sum = values.reduce((a, b) => a + b, 0);
+    const items = [`最多的是 ＿＿＿＿＿`, `最少的是 ＿＿＿＿＿`], ans = [`最多 ${labels[hi]}`, `最少 ${labels[lo]}`];
+    if (lv >= 2) { items.push(`${labels[hi]}比${labels[lo]}多 ＿＿＿ ${unit}`); ans.push(`多 ${values[hi] - values[lo]} ${unit}`); }
+    if (lv === 3) { items.push(`全部加起來一共 ＿＿＿ ${unit}`); ans.push(`一共 ${sum} ${unit}`); }
+    return T('看圖表', `這是「${name}」的長條圖，一格代表 1 ${unit}。看圖回答下面的問題。`, [{ type: 'bars', labels, values, max: Math.max(6, Math.ceil(Math.max(...values) / 2) * 2), unit }, { type: 'lines', items }], '看圖表：' + ans.join('、'));
   }
   if (v === 'serial') {
     const opts = lv === 1 ? [[r.pick([3, 5, 10, 12, 20]), 5], [r.pick([2, 4, 6, 10]), 2], [r.pick([10, 20, 30]), 10]] : lv === 2 ? [[r.pick([50, 60, 80, 45]), -4], [r.pick([40, 52, 66]), -3], [r.pick([5, 7, 9]), 6]] : [[100, -7], [r.pick([90, 85, 95]), -6], [r.pick([3, 4, 6]), 9]];
@@ -1066,10 +1087,7 @@ function levelFor(mode, d, days) {
   return p < 0.34 ? 1 : p < 0.67 ? 2 : 3;
 }
 
-function buildBook(opt) {
-  const r = rngOf(opt.seed);
-  const doms = DOMAIN_ORDER.filter(d => opt.domains.includes(d));
-  const k = doms.length === 1 && doms[0] === 'math' ? opt.perDay : Math.min(opt.perDay, doms.length);
+function mkCtx(opt, r) {
   const ctx = Object.assign({ lastMem: null, small: opt.format !== 'A4' }, makeDecks(r));
   ctx.kid = opt.audience === 'kid';
   ctx.D = ctx.kid ? KID_DATA : { NAMES, PLACES, GOODS, GOODS10, LIFE_Q, STEPS, PACK };
@@ -1077,15 +1095,24 @@ function buildBook(opt) {
   if (ctx.kid) Object.keys(KID_VARIANTS).forEach(k2 => { ctx.V[k2] = VARIANTS[k2].concat(KID_VARIANTS[k2]); });
   const mu = Object.keys(MATH_UNITS).filter(u => (opt.mathUnits || ['dec']).includes(u));
   ctx.mathU = mu.length ? mu : ['dec'];
+  return ctx;
+}
+function buildBook(opt) {
+  const r = rngOf(opt.seed);
+  const picks = opt.kinds && opt.kinds.length ? r.shuffle(opt.kinds.slice()) : null; // 「從教案選」：只出勾選的題型
+  const doms = picks ? DOMAIN_ORDER.filter(d => picks.some(p2 => p2.dom === d)) : DOMAIN_ORDER.filter(d => opt.domains.includes(d));
+  const nPool = picks ? picks.length : doms.length;
+  const k = doms.length === 1 && doms[0] === 'math' ? opt.perDay : Math.min(opt.perDay, nPool);
+  const ctx = mkCtx(opt, r);
   const days = [];
-  let rot = r.int(0, doms.length - 1);
+  let rot = r.int(0, nPool - 1);
   for (let d = 0; d < opt.days; d++) {
     const lv = levelFor(opt.level, d, opt.days);
     const todays = [];
-    for (let j = 0; j < k; j++) { todays.push(doms[rot % doms.length]); rot++; }
+    for (let j = 0; j < k; j++) { todays.push(picks ? picks[rot % nPool] : doms[rot % nPool]); rot++; }
     const recall = opt.recall && ctx.lastMem ? ctx.lastMem : null;
     ctx.lastMem = null;
-    const tasks = todays.map(dom => genTask(dom, lv, r, ctx));
+    const tasks = todays.map(t => picks ? genTask(t.dom, lv, r, ctx, t) : genTask(t, lv, r, ctx));
     days.push({ n: d + 1, week: Math.floor(d / 7) + 1, lv, tasks, recall });
   }
   const pages = [];
@@ -1324,6 +1351,22 @@ function layBlock(Lr, b, x, y, w, G, f) {
       });
     });
     return Math.ceil(b.items.length / 2) * rh + 1;
+  }
+  if (b.type === 'bars') { // 長條圖
+    const u = Math.min(bp * K * 0.9, 5) * Math.max(sf, 0.8), aw = bp * K * 2.2, ch = b.max * u, n = b.labels.length;
+    const cw = Math.min(w - aw - 4, n * bp * K * 4.6), x0 = x + (w - cw - aw) / 2 + aw, y0 = y + 2.5;
+    for (let i = 0; i <= b.max; i++) {
+      const yy = y0 + (b.max - i) * u;
+      Lr.L(x0, yy, x0 + cw, yy, { c: i ? 'DDD6CA' : C.ink, lw: i ? 0.3 : 0.6 });
+      if (i % 2 === 0) Lr.T(x0 - aw, yy - u, aw - 1.2, String(i), bp * 0.72, { h: u * 2, al: 'right', va: 'middle', c: C.mute });
+    }
+    Lr.L(x0, y0, x0, y0 + ch, { c: C.ink, lw: 0.6 });
+    const slot = cw / n, COL = ['8FB8E8', 'F3B6A6', 'A9D9C5', 'F6D98A', 'C9B5E8'];
+    b.labels.forEach((lab, i) => {
+      Lr.R(x0 + slot * i + slot * 0.24, y0 + (b.max - b.values[i]) * u, slot * 0.52, b.values[i] * u, { fill: COL[i % 5] });
+      Lr.T(x0 + slot * i - 1, y0 + ch + 0.8, slot + 2, lab, bp * (units(lab) > 3 ? 0.68 : 0.8), { h: lh, al: 'center', va: 'middle' });
+    });
+    return 2.5 + ch + lh + 2.5;
   }
   if (b.type === 'gcopy') { // 方格仿畫：左邊有圖案，右邊空白
     const s2 = Math.min(bp * K * 2.3 * Math.max(sf, 0.8), (w - 14) / (2 * b.n)), gw = s2 * b.n, gap = w - 2 * gw;
@@ -1679,6 +1722,7 @@ function exportDocx(book, D) {
       return out;
     }
     if (b.type === 'expr') { const out = [], str = t => t.map(tokStr).join(''); for (let i = 0; i < b.items.length; i += 2) out.push(P(str(b.items[i]) + (b.items[i + 1] ? '　　　　' + str(b.items[i + 1]) : ''), bp * 1.1, { b: true, line: 480 })); return out; }
+    if (b.type === 'bars') return [new D.Table({ rows: [['項目'].concat(b.labels), ['數量（' + b.unit + '）'].concat(b.values.map(String))].map((row, ri) => new D.TableRow({ children: row.map(t => cell(t, bp * 0.9, { w: tw(20), fill: ri ? null : 'F3EEE4' })) })), columnWidths: Array(b.labels.length + 1).fill(tw(20)), width: { size: tw(20) * (b.labels.length + 1), type: D.WidthType.DXA }, layout: D.TableLayoutType.FIXED }), P('', 6, { after: 60 })];
     if (b.type === 'gcopy') {
       const mk = fill => new D.Table({ rows: Array.from({ length: b.n }, (_, r2) => new D.TableRow({ height: { value: tw(9), rule: D.HeightRule.EXACT }, children: Array.from({ length: b.n }, (_, c2) => cell(' ', bp, { w: tw(9), fill: fill && b.cells.includes(r2 * b.n + c2) ? '8FB8E8' : null })) })), columnWidths: Array(b.n).fill(tw(9)), width: { size: tw(9) * b.n, type: D.WidthType.DXA }, layout: D.TableLayoutType.FIXED });
       return [mk(true), P('照樣子塗在下面的格子裡：', bp, { before: 120 }), mk(false), P('', 6, { after: 60 })];
@@ -1733,13 +1777,13 @@ function imposition(n) {
 /* ===== 介面 ===== */
 const DOM_DESC = { att: '找字、找數字、找圖形', mem: '看詞、短文、誰買了什麼', cal: '買菜、時間、湊錢、算式', ori: '日期、星期、節日、時鐘', lan: '補字、成語、相反詞、接龍', exe: '規律、排序、配對、分類', math: '國小數學：小數加減、整數加減、乘法、除法（點這裡打開，再選單元）' };
 const PAGE_OPTS = [['cover', '封面'], ['guide', '使用說明'], ['toc', '目錄'], ['record', '完成紀錄表'], ['review', '每週回顧'], ['recall', '隔天回想昨天的詞'], ['answers', '答案頁'], ['cert', '完成證書']];
-const state = { days: 14, perDay: 2, level: 'grow', format: 'A5', fontScale: 1, view: 'spread', audience: 'elder', grade: 4, mathUnits: ['dec'], domains: ['att', 'mem', 'cal', 'ori', 'lan', 'exe'], include: { cover: 1, guide: 1, toc: 1, record: 1, review: 1, answers: 1, cert: 1 }, recall: true, seed: (Date.now() % 1e9) | 0 };
+const state = { pick: 'ability', kinds: [], days: 14, perDay: 2, level: 'grow', format: 'A5', fontScale: 1, view: 'spread', audience: 'elder', grade: 4, mathUnits: ['dec'], domains: ['att', 'mem', 'cal', 'ori', 'lan', 'exe'], include: { cover: 1, guide: 1, toc: 1, record: 1, review: 1, answers: 1, cert: 1 }, recall: true, seed: (Date.now() % 1e9) | 0 };
 let book = null;
 const $ = id => document.getElementById(id);
 const PX = 96 / 25.4;
 
 function opts() {
-  return { seed: state.seed, title: $('title').value.trim() || '我的動腦手冊', subtitle: $('subtitle').value.trim(), org: $('org').value.trim(), days: state.days, perDay: state.perDay, audience: state.audience, grade: state.grade, mathUnits: state.mathUnits, domains: state.domains, level: state.level, format: state.format, fontScale: state.fontScale, recall: state.recall, include: state.include };
+  return { seed: state.seed, title: $('title').value.trim() || '我的動腦手冊', subtitle: $('subtitle').value.trim(), org: $('org').value.trim(), days: state.days, perDay: state.perDay, audience: state.audience, grade: state.grade, mathUnits: state.mathUnits, kinds: state.pick === 'task' ? kindObjs() : null, domains: state.pick === 'task' ? DOMAIN_ORDER.filter(d => kindObjs().some(x => x.dom === d)) : state.domains, level: state.level, format: state.format, fontScale: state.fontScale, recall: state.recall, include: state.include };
 }
 
 function renderPage(items, G) {
@@ -1844,6 +1888,7 @@ document.querySelectorAll('.seg[data-k]').forEach(seg => {
       syncDoms();
     }
     if (k === 'grade') { state.mathUnits = unitsOf(state.grade); syncDoms(); }
+    if (k === 'pick' || k === 'audience' || k === 'grade') syncKinds();
     syncSeg(); k === 'view' ? drawPreview() : later();
   });
 });
@@ -1884,6 +1929,71 @@ function syncDoms() {
   $('unitHint').textContent = (kid ? '單元依 108 課綱各年級「數與量」的主題安排，點一下可以開或關。程度還沒到的孩子，可以先選低一個年級。' : '「難度」入門＝不進位、中等＝要進退位、挑戰＝位數更多。') + (only ? '現在整本都是數學題。' : '想整本都練數學，把上面其他能力點掉就可以。');
 }
 syncDoms();
+
+/* ---------- 從教案選：把每一種題型列出來讓人勾 ---------- */
+let kindCache = { key: '', groups: [] };
+function kindGroups() {
+  const kid = state.audience === 'kid', key = state.audience + (kid ? state.grade : '');
+  if (kindCache.key === key) return kindCache.groups;
+  const o = { audience: state.audience, format: 'A5', mathUnits: state.mathUnits };
+  const nameOf = f => { try { return genTask(f.dom, 2, rngOf(11), mkCtx(o, rngOf(11)), f).title || f.v; } catch (e) { return f.v; } };
+  const groups = DOMAIN_ORDER.map(dom => {
+    let items = [];
+    if (dom === 'math') {
+      const seen = new Set();
+      unitsOf(kid ? state.grade : 0).forEach(u => MATH_UNITS[u].v.forEach(v => { const f = { dom, u, v }, name = nameOf(f); if (!seen.has(name)) { seen.add(name); items.push(Object.assign(f, { id: `math.${u}.${v}`, name })); } }));
+    } else items = VARIANTS[dom].concat(kid ? KID_VARIANTS[dom] || [] : []).map(v => { const f = { dom, v }; return Object.assign(f, { id: dom + '.' + v, name: nameOf(f) }); });
+    return { dom, items };
+  });
+  kindCache = { key, groups };
+  return groups;
+}
+function kindObjs() { const all = kindGroups().flatMap(g => g.items); return all.filter(x => state.kinds.includes(x.id)); }
+function syncKinds() {
+  const task = state.pick === 'task', box = $('kindBox');
+  box.classList.toggle('hide', !task); domBox.classList.toggle('hide', task);
+  if (task) $('unitBox').classList.add('hide'); else { syncDoms(); return; }
+  const groups = kindGroups(), valid = new Set(groups.flatMap(g => g.items.map(x => x.id)));
+  state.kinds = state.kinds.filter(id => valid.has(id));
+  if (!state.kinds.length) state.kinds = groups.filter(g => g.dom !== 'math').map(g => g.items[0].id);
+  box.innerHTML = '';
+  const hint = document.createElement('p'); hint.className = 'hint'; hint.style.margin = '0 0 2px';
+  hint.textContent = `已選 ${state.kinds.length} 個教案。點到的才會出現，會輪流排進每一天；只點一個，整本就都是那一個。`;
+  box.appendChild(hint);
+  groups.forEach(g => {
+    const col = '#' + DOMAINS[g.dom].color, sec = document.createElement('div'); sec.className = 'kgrp';
+    const h = document.createElement('h4'); h.innerHTML = `<i style="background:${col}"></i>${DOMAINS[g.dom].name}<span><button type="button" data-a="all">全選</button><button type="button" data-a="none">清除</button></span>`;
+    h.addEventListener('click', e => {
+      const a = e.target.dataset && e.target.dataset.a; if (!a) return;
+      const ids = g.items.map(x => x.id), rest = state.kinds.filter(id => !ids.includes(id));
+      if (a === 'none' && !rest.length) { toast('至少要留一個教案'); return; }
+      state.kinds = a === 'all' ? rest.concat(ids) : rest;
+      syncKinds(); later();
+    });
+    sec.appendChild(h);
+    if (g.dom === 'math' && state.audience === 'kid') {
+      const gr = document.createElement('div'); gr.className = 'seg gr';
+      ['一', '二', '三', '四', '五', '六'].forEach((t, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = t + '年級'; b.setAttribute('aria-pressed', String(state.grade === i + 1));
+        b.addEventListener('click', () => { state.grade = i + 1; state.mathUnits = unitsOf(state.grade); syncSeg(); syncKinds(); later(); });
+        gr.appendChild(b);
+      });
+      sec.appendChild(gr);
+    }
+    const seg = document.createElement('div'); seg.className = 'seg';
+    g.items.forEach(x => {
+      const on = state.kinds.includes(x.id), b = document.createElement('button'); b.type = 'button'; b.textContent = x.name; b.setAttribute('aria-pressed', String(on));
+      if (on) b.style.cssText = `background:${col};border-color:${col};color:#fff`;
+      b.addEventListener('click', () => {
+        if (on && state.kinds.length === 1) { toast('至少要留一個教案'); return; }
+        state.kinds = on ? state.kinds.filter(id => id !== x.id) : state.kinds.concat(x.id);
+        syncKinds(); later();
+      });
+      seg.appendChild(b);
+    });
+    sec.appendChild(seg); box.appendChild(sec);
+  });
+}
 const ck = $('checks');
 PAGE_OPTS.forEach(([k, label]) => {
   const l = document.createElement('label');
