@@ -704,10 +704,10 @@ function genMath(v, lv, r, ctx, T) {
     if (t === 2) { const p = r.pick([10, 20, 25, 30, 40, 50, 60, 75]), n = r.pick([20, 40, 60, 80, 120, 200, 400]); return [`${n} 的 ${p}% ＝ ＿＿＿`, n * p / 100]; }
     const off = r.pick([9, 8, 7, 6, 5]), n = r.pick([100, 150, 200, 250, 300, 450, 500, 800]); return [`${n} 元打 ${off} 折 ＝ ＿＿＿ 元`, n * off / 10];
   }), { k: 0.92 });
-  if (v === 'ratio') return G('比與比值', '比值就是「前項 ÷ 後項」。前項和後項同時乘以或除以一樣的數，比值不變。', many(S ? 4 : 6, i => {
+  if (v === 'ratio') return G('比與比值', '比值就是「前項 ÷ 後項」。前項和後項同時乘以或除以一樣的數，比值不變。有兩個空格的題目，請寫成最簡單的整數比。', many(S ? 4 : 6, i => {
     const t = lv === 1 ? i % 2 : lv === 2 ? 1 + i % 2 : i % 3, a = r.int(1, 9), b = r.int(2, 9), m = r.int(2, 6); if (gcd(a, b) !== 1 || a === b) return null;
     if (t === 0) return [`${a * m}：${b * m} 的比值 ＝ ＿＿＿`, fStr(a, b)];
-    if (t === 1) return [`${a * m}：${b * m} ＝ ＿＿：＿＿（最簡）`, `${a}：${b}`];
+    if (t === 1) return [`${a * m}：${b * m} ＝ ＿＿：＿＿`, `${a}：${b}`];
     return [`${a}：${b} ＝ ${a * m}：（　　）`, b * m];
   }), { k: 0.86 });
   if (v === 'speed') {
@@ -742,7 +742,7 @@ function genTask(dom, lv, r, ctx) {
   }
   if (v === 'backward') { // 工作記憶：倒著寫
     const n = lv + 2, qs = Array.from({ length: 3 }, () => Array.from({ length: n }, () => r.int(1, 9)));
-    return T('倒著寫', '請老師或家人唸一遍（也可以自己看一遍後用手遮住），再從最後一個數字倒著寫回來。', [{ type: 'lines', items: qs.flatMap((q, i) => [{ t: `${i + 1}. ${q.join('　')}`, q: 1 }, '　　倒著寫：＿＿＿＿＿＿＿＿＿＿']) }], '倒著寫：' + qs.map((q, i) => `${CIRC[i]} ${q.slice().reverse().join(' ')}`).join('　'));
+    return T('倒著寫', '請老師或家人唸一遍（也可以自己看一遍後用手遮住），再從最後一個數字倒著寫回來。', [{ type: 'lines', items: qs.flatMap((q, i) => [{ t: `${'①②③④⑤⑥⑦⑧'[i] || (i + 1) + '、'}　${q.join('　')}`, q: 1 }, '　　倒著寫：＿＿＿＿＿＿＿＿＿＿']) }], '倒著寫：' + qs.map((q, i) => `${CIRC[i]} ${q.slice().reverse().join(' ')}`).join('　'));
   }
   if (v === 'trail') { // 認知彈性：數字和注音輪流
     const ZH = ['ㄅ', 'ㄆ', 'ㄇ', 'ㄈ', 'ㄉ', 'ㄊ', 'ㄋ', 'ㄌ', 'ㄍ', 'ㄎ'], n = lv === 1 ? 6 : lv === 2 ? 8 : 10, dims = n === 6 ? [3, 4] : n === 8 ? [4, 4] : [4, 5];
