@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>認知手冊生成器</title>
-<meta name="description" content="選好天數和練習內容，做出一本每天一頁的動腦手冊。可以選原本的版本，或多了數學單元的新版。">
+<meta name="description" content="選好天數和練習內容，做出一本每天一頁的動腦手冊。可以選原本的版本，或多了學生模式與數學單元的新版。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#2E2B36; --mute:#6F6A7A; --line:#E6E1D8; --bg:#FBF8F2; --card:#FFFFFF;
+  --ink:#2E2B36; --mute:#6F6A7A; --line:#E6E1D8; --bg:#F6F4EF; --card:#FFFFFF; --night:#15142B;
   --sun:#FFC93C; --coral:#F0645A; --mint:#2FA886; --sky:#4C9BE8; --grape:#9067D0; --teal:#2C93AE; --rose:#D4588F;
   --title:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
@@ -19,50 +19,112 @@
   :root{ --ink:#F1EEF6; --mute:#B4AEC0; --line:#3A3744; --bg:#1C1B22; --card:#24232C; }
 }
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;
-  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,6vw,64px) 22px 56px}
-.dots{display:flex;gap:6px;margin-bottom:18px}
-.dots i{display:block;height:10px;border-radius:5px}
-h1{font-family:var(--title);font-weight:700;font-size:clamp(38px,6.4vw,60px);line-height:1.1;margin:0 0 14px;letter-spacing:.02em}
-.lead{margin:0 0 34px;color:var(--mute);max-width:34em;font-size:clamp(17px,2.2vw,20px)}
-.pick{font-family:var(--title);font-size:24px;margin:0 0 14px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:12px}
+
+/* 主視覺：深色底＋流動色塊＋貼紙 */
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden;isolation:isolate;
+  padding:calc(env(safe-area-inset-top,0px) + clamp(40px,8vw,96px)) 24px clamp(110px,14vw,170px)}
+.hero .in{max-width:1080px;margin:0 auto}
+.blob{position:absolute;z-index:-1;border-radius:62% 38% 46% 54% / 55% 48% 52% 45%;animation:morph 16s ease-in-out infinite alternate}
+.b1{width:min(66vw,900px);aspect-ratio:1.1;right:-16vw;top:-34%;background:linear-gradient(135deg,#4C9BE8 10%,#6D7FE0 55%,#9067D0 95%)}
+.b2{width:min(38vw,480px);aspect-ratio:1.2;right:26vw;bottom:-46%;background:var(--sun);animation-duration:21s;animation-delay:-6s}
+.b3{width:200px;aspect-ratio:1;left:-80px;bottom:-40px;background:var(--coral);animation-duration:13s}
+@keyframes morph{0%{border-radius:62% 38% 46% 54% / 55% 48% 52% 45%;transform:rotate(0) scale(1)}50%{border-radius:44% 56% 60% 40% / 46% 58% 42% 54%}100%{border-radius:54% 46% 38% 62% / 60% 40% 56% 44%;transform:rotate(9deg) scale(1.05)}}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.26em;margin:0 0 14px;opacity:.8}
+h1{font-family:var(--title);font-weight:700;font-size:clamp(44px,8vw,88px);line-height:1.05;margin:0 0 18px;letter-spacing:.02em;animation:slideIn .8s cubic-bezier(.2,.8,.2,1) both}
+.lead{margin:0;max-width:27em;font-size:clamp(17px,2.2vw,21px);color:rgba(255,255,255,.84);animation:slideIn .8s .1s cubic-bezier(.2,.8,.2,1) both}
+.eyebrow{animation:slideIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+.stk{position:absolute;display:grid;place-items:center;border-radius:50%;border:4px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.2);animation:bob 5s ease-in-out infinite}
+.stk svg{width:46%;height:46%}
+.s1{width:92px;height:92px;right:9%;top:13%;background:var(--sun);color:#6B4A00}
+.s2{width:62px;height:62px;right:33%;top:52%;background:var(--coral);color:#fff;animation-delay:-1.6s}
+.s3{width:56px;height:56px;right:15%;bottom:26%;background:var(--mint);color:#fff;animation-delay:-3.1s}
+.s4{width:52px;height:52px;right:42%;top:10%;background:#fff;color:var(--grape);animation-delay:-2.2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+@media (max-width:760px){.s2,.s3,.s4{display:none}.s1{width:58px;height:58px;top:14px;right:16px}.b1{width:64vw;right:-30vw;top:-70px}.b2{right:-10vw;bottom:-90px;width:46vw}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 76px)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,7vw,80px);display:block;color:var(--bg)}
+
+/* 版本卡片 */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 64px;position:relative;margin-top:clamp(-96px,-9vw,-60px)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
-.card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px 26px 24px;
-  color:inherit;text-decoration:none;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 10px 0 -4px rgba(46,43,54,.12)}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-.tag{align-self:flex-start;font-size:14.5px;font-weight:700;border-radius:999px;padding:3px 14px;margin-bottom:14px}
-.old .tag{background:var(--sun);color:#2E2B36}
-.new .tag{background:var(--rose);color:#fff}
-.card h2{font-family:var(--title);font-size:clamp(28px,3.6vw,34px);line-height:1.2;margin:0 0 8px}
-.card p{margin:0 0 14px;color:var(--mute)}
-.card ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:7px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:30px 38px 30px 44px;padding:26px 28px 26px;color:inherit;text-decoration:none;
+  box-shadow:0 14px 34px rgba(21,20,43,.14);transition:transform .22s ease,box-shadow .22s ease;animation:rise .7s both}
+.card.new{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px)}
+.old:hover{box-shadow:10px 10px 0 var(--sun),0 14px 34px rgba(21,20,43,.14)}
+.new:hover{box-shadow:10px 10px 0 var(--rose),0 14px 34px rgba(21,20,43,.14)}
+.badge{position:absolute;left:-12px;top:-16px;z-index:2;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:4px solid var(--card);box-shadow:0 5px 0 rgba(0,0,0,.14);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.badge svg{width:28px;height:28px}
+.old .badge{background:var(--sun);color:#6B4A00}
+.new .badge{background:var(--rose);color:#fff}
+.card:hover .badge{transform:rotate(-14deg) scale(1.1)}
+/* 不規則形狀的示意圖，後面墊一塊錯開的色塊 */
+.art{position:relative;height:190px;margin:4px 0 22px}
+.art::before,.art .shape{content:"";position:absolute;inset:0;border-radius:58% 42% 50% 50% / 52% 46% 54% 48%;transition:border-radius .6s ease}
+.art::before{transform:translate(12px,10px)}
+.old .art::before{background:var(--sun)}
+.new .art::before{background:var(--rose)}
+.art .shape{overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px}
+.old .shape{background:linear-gradient(140deg,#DCEBFA,#F3E9FB)}
+.new .shape{background:linear-gradient(140deg,#15142B,#3B3478)}
+.card:hover .art::before,.card:hover .shape{border-radius:46% 54% 44% 56% / 58% 50% 50% 42%}
+.pg{flex:0 0 auto;width:92px;height:128px;background:#fff;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.18);padding:10px 9px;color:#2E2B36;font-size:11px;line-height:1.5;font-weight:700;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.pg:nth-child(1){transform:rotate(-7deg)}.pg:nth-child(2){transform:rotate(5deg) translateY(8px)}
+.card:hover .pg:nth-child(1){transform:rotate(-11deg) translate(-6px,-4px)}
+.card:hover .pg:nth-child(2){transform:rotate(9deg) translate(6px,2px)}
+.pg i{display:block;height:7px;border-radius:4px;margin-bottom:7px}
+.pg u{display:block;text-decoration:none;height:3px;border-radius:2px;background:#E6E1D8;margin-bottom:6px}
+.pg .g{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:8px}
+.pg .g b{aspect-ratio:1;border:1.5px solid #CFC9BE;border-radius:2px}
+.pg .g b.on{background:#8FB8E8;border-color:#8FB8E8}
+.pg .v{font-size:13px;text-align:right;border-bottom:2px solid #2E2B36;padding:0 4px 2px;margin:6px 6px 0 18px;letter-spacing:.12em}
+.pg .fr{display:inline-grid;text-align:center;font-size:11px;line-height:1.15;vertical-align:middle}
+.pg .fr s{text-decoration:none;border-top:1.5px solid #2E2B36;padding:0 2px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--mute);margin:0 0 4px}
+.card h2{font-family:var(--title);font-size:clamp(28px,3.6vw,36px);line-height:1.2;margin:0 0 8px}
+.card p{margin:0 0 12px;color:var(--mute)}
+.card ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:7px}
 .card li{position:relative;padding-left:22px}
 .card li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%}
 .old li::before{background:var(--sun)}
 .new li::before{background:var(--rose)}
-.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:19px;border-radius:16px;padding:14px 18px}
-.old .go{background:var(--sun);color:#2E2B36}
-.new .go{background:var(--ink);color:var(--bg)}
-.go span{font-size:22px}
-.note{margin:30px 0 0;color:var(--mute);font-size:16px;border-top:1.5px dashed var(--line);padding-top:18px}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:21px}
+.go span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-size:19px;transition:transform .2s ease}
+.card:hover .go span{transform:translateX(8px)}
+.note{margin:36px 0 0;color:var(--mute);font-size:16px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="dots" aria-hidden="true">
-    <i style="width:46px;background:var(--sky)"></i><i style="width:22px;background:var(--coral)"></i><i style="width:34px;background:var(--sun)"></i><i style="width:14px;background:var(--mint)"></i><i style="width:28px;background:var(--grape)"></i><i style="width:18px;background:var(--teal)"></i>
+<header class="hero">
+  <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i>
+  <div aria-hidden="true">
+    <span class="stk s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span>
+    <span class="stk s2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.600 6.100.8-4.500 4.200 1.200 6-5.500-3-5.500 3 1.200-6L3.200 9.400l6.100-.8z"/></svg></span>
+    <span class="stk s3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.400-4.500-1.800-8-1.600v13c3.500-.2 6 .2 8 1.600 2-1.400 4.500-1.800 8-1.600v-13c-3.500-.2-6 .2-8 1.600z"/><path d="M12 6v13"/></svg></span>
+    <span class="stk s4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h6M8 5v6M14 8h5M6 15l4 4M10 15l-4 4M14 15h5M14 19h5"/></svg></span>
   </div>
-  <h1>認知手冊生成器</h1>
-  <p class="lead">選好天數和練習內容，做出一本帶回家、每天一頁的動腦手冊。封面、使用說明、完成紀錄和答案都會自動編排好。</p>
+  <div class="in">
+    <p class="eyebrow">每天一頁　動動腦</p>
+    <h1>認知手冊生成器</h1>
+    <p class="lead">選好天數和練習內容，做出一本帶回家、每天一頁的動腦手冊。封面、使用說明、完成紀錄和答案都會自動編排好。</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 44c120 30 240 36 380 12s250-48 400-32 250 56 380 48 200-36 280-48v56H0z"/></svg>
+</header>
 
-  <h2 class="pick">請選一個版本開始</h2>
+<main class="wrap">
   <div class="cards">
     <a class="card old" href="classic/">
-      <span class="tag">原本的版本</span>
+      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.400-4.500-1.800-8-1.600v13c3.500-.2 6 .2 8 1.600 2-1.400 4.500-1.800 8-1.600v-13c-3.500-.2-6 .2-8 1.600z"/><path d="M12 6v13"/></svg></span>
+      <div class="art" aria-hidden="true"><div class="shape">
+        <div class="pg"><i style="background:#FFC93C;width:60%"></i><u></u><u style="width:80%"></u><u style="width:55%"></u><i style="background:#4C9BE8;width:45%;margin-top:12px"></i><u></u><u style="width:70%"></u></div>
+        <div class="pg"><i style="background:#F0645A;width:50%"></i><u></u><u style="width:65%"></u><i style="background:#2FA886;width:58%;margin-top:12px"></i><u style="width:85%"></u><u style="width:40%"></u></div>
+      </div></div>
+      <p class="tag">原本的版本</p>
       <h2>和以前一模一樣</h2>
       <p>已經用習慣的話選這個，畫面和題目都沒有更動。</p>
       <ul>
@@ -73,13 +135,18 @@ h1{font-family:var(--title);font-weight:700;font-size:clamp(38px,6.4vw,60px);lin
       <span class="go">使用原本的版本<span aria-hidden="true">→</span></span>
     </a>
     <a class="card new" href="new/">
-      <span class="tag">新版</span>
-      <h2>多了數學單元</h2>
-      <p>原本的功能都在，另外加上國小數學練習。</p>
+      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.600 6.100.8-4.500 4.200 1.200 6-5.500-3-5.500 3 1.200-6L3.200 9.400l6.100-.8z"/></svg></span>
+      <div class="art" aria-hidden="true"><div class="shape">
+        <div class="pg"><i style="background:#D4588F;width:62%"></i><div class="v">3.52</div><div class="v">＋ 1.8</div><div style="margin-top:14px;font-size:12px">　<span class="fr"><span>1</span><s>4</s></span> ＋ <span class="fr"><span>2</span><s>4</s></span> ＝</div></div>
+        <div class="pg"><i style="background:#2C93AE;width:52%"></i><u></u><div class="g"><b class="on"></b><b></b><b></b><b class="on"></b><b></b><b class="on"></b><b></b><b></b><b></b><b></b><b class="on"></b><b></b><b class="on"></b><b></b><b></b><b></b></div></div>
+      </div></div>
+      <p class="tag">新版</p>
+      <h2>多了學生模式</h2>
+      <p>原本的功能都在，另外可以切換成給國小學生用。</p>
       <ul>
-        <li>小數加減：橫式、直式、比大小、填空、接龍、應用題</li>
-        <li>整數加減、乘法、除法，可以複選單元</li>
-        <li>說明文字可切換成「學生」用，適合資源班與課後練習</li>
+        <li>一到六年級的數學單元，對應課綱：小數、分數、四則、比與速度……</li>
+        <li>題目情境換成學校生活：上課、文具、寫功課</li>
+        <li>學習需要的認知練習：符號密碼、倒著寫、相反規則、方格仿畫</li>
       </ul>
       <span class="go">試試新版<span aria-hidden="true">→</span></span>
     </a>

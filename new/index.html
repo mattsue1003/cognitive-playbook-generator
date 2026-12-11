@@ -40,7 +40,7 @@ button,input{font:inherit;color:inherit}
 .vnav a:hover{border-color:var(--ink)}
 .vnav b{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px;font-weight:700}
 .units{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--chip)}
-.units.hide{display:none}
+.units.hide,#gradeRow.hide{display:none}
 .units .seg button[aria-pressed=true]{background:#D4588F;border-color:#D4588F;color:#fff}
 .dom.wide{grid-column:1 / -1}
 .newtag{display:inline-block;font-size:11.5px;font-weight:700;background:#D4588F;color:#fff;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
@@ -101,9 +101,63 @@ button,input{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
+
+/* ===== 新版的畫面風格：深色主視覺＋流動色塊＋貼紙＋進場動畫 ===== */
+.hero{position:relative;background:#15142B;color:#fff;overflow:hidden;padding-bottom:64px;isolation:isolate}
+.hero .blob{position:absolute;z-index:-1;border-radius:62% 38% 46% 54% / 55% 48% 52% 45%;animation:morph 16s ease-in-out infinite alternate}
+.hero .b1{width:min(62vw,860px);aspect-ratio:1.15;right:-14vw;top:-42%;background:linear-gradient(135deg,#4C9BE8 10%,#6D7FE0 55%,#9067D0 95%)}
+.hero .b2{width:min(34vw,440px);aspect-ratio:1.2;right:16vw;bottom:-78%;background:#FFC93C;opacity:.95;animation-duration:21s;animation-delay:-6s}
+.hero .b3{width:180px;aspect-ratio:1;left:-70px;bottom:-60px;background:#F0645A;opacity:.9;animation-duration:13s}
+@keyframes morph{0%{border-radius:62% 38% 46% 54% / 55% 48% 52% 45%;transform:rotate(0) scale(1)}50%{border-radius:44% 56% 60% 40% / 46% 58% 42% 54%}100%{border-radius:54% 46% 38% 62% / 60% 40% 56% 44%;transform:rotate(9deg) scale(1.05)}}
+.hero .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;display:block;color:var(--bg)}
+.hero .top{padding-top:34px;align-items:center}
+.hero .brand h1{color:#fff;font-size:clamp(38px,5.6vw,62px);animation:slideIn .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .brand p{color:rgba(255,255,255,.82);animation:slideIn .7s .08s cubic-bezier(.2,.8,.2,1) both}
+.hero .dots,.hero .vnav{animation:slideIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.hero .vnav a{color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .vnav a:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.hero .vnav b{background:#FFC93C;color:#2E2B36}
+.hero .count{background:#fff;color:#2E2B36;border-radius:26px 34px 28px 38px;box-shadow:9px 9px 0 #FFC93C;animation:popIn .6s .25s cubic-bezier(.2,1.4,.4,1) both}
+.hero .count span{color:#6F6A7A}
+@keyframes popIn{from{opacity:0;transform:scale(.8) rotate(-3deg)}to{opacity:1;transform:none}}
+.stk{position:absolute;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3.5px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.18);animation:bob 5s ease-in-out infinite}
+.stk svg{width:28px;height:28px}
+.stk.s1{right:27%;top:20px;background:#FFC93C;color:#6B4A00}
+.stk.s2{right:36%;top:60%;background:#F0645A;color:#fff;animation-delay:-1.6s;width:48px;height:48px}
+.stk.s3{right:22%;bottom:74px;background:#2FA886;color:#fff;animation-delay:-3.1s;width:44px;height:44px}
+.stk.s4{right:47%;top:18px;background:#fff;color:#9067D0;animation-delay:-2.2s;width:42px;height:42px}
+.stk.s2 svg,.stk.s3 svg,.stk.s4 svg{width:22px;height:22px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+@media (max-width:980px){.stk.s2,.stk.s3,.stk.s4{display:none}.stk.s1{right:14px;top:10px;width:48px;height:48px}.hero .b1{top:-60px;right:-30vw;width:62vw}.hero .b2{display:none}}
+.wrap{margin-top:-8px}
+.panel{border-radius:26px 30px 26px 34px;counter-reset:sec;animation:rise .6s .15s both}
+.stage{border-radius:30px 40px 30px 46px;animation:rise .6s .25s both}
+.sec h2::before{counter-increment:sec;content:"STEP " counter(sec);display:block;font:700 11.5px/1 var(--body);letter-spacing:.24em;color:var(--mute);margin-bottom:7px}
+.bar h2::before{content:"PREVIEW";display:block;font:700 11.5px/1 var(--body);letter-spacing:.24em;color:var(--mute);margin-bottom:7px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.seg button,.dom,.dl button,.reroll{transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.seg button:hover,.dom:hover,.dl button:hover{transform:translateY(-2px)}
+.seg button:active,.dom:active,.dl button:active,.reroll:active{transform:scale(.95)}
+.seg button[aria-pressed=true],.dom[aria-pressed=true]{animation:pop .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.9)}100%{transform:scale(1)}}
+.dom[aria-pressed=true]{box-shadow:4px 4px 0 currentColor}
+.reroll{border-radius:999px}
+.reroll:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--sun)}
+.dl button{border-radius:18px}
+.dl button::after{content:"→";flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;transition:transform .18s ease}
+.dl button:hover::after{transform:translateX(4px)}
+.dl button span{margin-left:auto;text-align:right}
+.spread{animation:rise .5s both}
+.spread:nth-child(2){animation-delay:.07s}.spread:nth-child(3){animation-delay:.14s}.spread:nth-child(4){animation-delay:.21s}
+.sheet{transition:transform .25s ease,filter .25s ease}
+.sheet:hover{transform:translateY(-4px) rotate(-.4deg);filter:drop-shadow(0 14px 22px rgba(40,50,70,.22))}
+.units{animation:rise .35s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="hero"><i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i><div aria-hidden="true"><span class="stk s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><span class="stk s2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.200 6-5.500-3-5.500 3 1.200-6L3.200 9.400l6.100-.8z"/></svg></span><span class="stk s3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.4-4.5-1.8-8-1.6v13c3.500-.2 6 .2 8 1.600 2-1.400 4.500-1.800 8-1.600v-13c-3.500-.2-6 .2-8 1.600z"/><path d="M12 6v13"/></svg></span><span class="stk s4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h6M8 5v6M14 8h5M6 15l4 4M10 15l-4 4M14 15h5M14 19h5"/></svg></span></div>
 <header class="top">
   <div class="brand">
     <div class="dots" aria-hidden="true">
@@ -111,10 +165,11 @@ button,input{font:inherit;color:inherit}
     </div>
     <nav class="vnav" aria-label="版本"><b>新版</b><a href="../">回首頁</a><a href="../classic/">改用原本的版本</a></nav>
     <h1>認知手冊生成器</h1>
-    <p>選好天數和練習內容，做出一本帶回家、每天一頁的動腦手冊。新版多了「數學單元」（小數加減、整數加減、乘法、除法），也可以把說明文字換成給學生用的版本。</p>
+    <p>選好天數和練習內容，做出一本帶回家、每天一頁的動腦手冊。新版可以切換成「學生」用：一到六年級的數學單元對應課綱，題目情境換成學校生活，還多了專注、記憶、轉換這些學習需要的認知練習。</p>
   </div>
   <div class="count" aria-live="polite"><b id="pc">0 頁</b><span id="pcs"></span></div>
 </header>
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30c120 22 240 26 380 8s250-34 400-22 250 40 380 34 200-26 280-34v40H0z"/></svg></div>
 
 <main class="wrap">
   <aside class="panel" aria-label="手冊設定">
@@ -129,7 +184,7 @@ button,input{font:inherit;color:inherit}
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">給誰用（說明文字會跟著換）</span><div class="seg" data-k="audience"><button data-v="elder">長輩</button><button data-v="kid">學生</button></div></div>
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">練習天數</span><div class="seg" data-k="days"><button data-v="7">7 天</button><button data-v="14">14 天</button><button data-v="21">21 天</button><button data-v="28">28 天</button></div></div>
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">每天幾題</span><div class="seg" data-k="perDay"><button data-v="1">1 題</button><button data-v="2">2 題</button><button data-v="3">3 題</button></div><p class="hint" id="perHint"></p></div>
-      <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">練習哪些能力（會輪流出現）</span><div class="doms" id="doms"></div><div class="units hide" id="unitBox"><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">數學單元要練哪些（可複選）</span><div class="seg" id="units"></div><p class="hint" id="unitHint"></p></div></div>
+      <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">練習哪些能力（會輪流出現）</span><div class="doms" id="doms"></div><div class="units hide" id="unitBox"><div id="gradeRow" class="hide" style="margin-bottom:10px"><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">年級</span><div class="seg" data-k="grade"><button data-v="1">一年級</button><button data-v="2">二年級</button><button data-v="3">三年級</button><button data-v="4">四年級</button><button data-v="5">五年級</button><button data-v="6">六年級</button></div></div><span class="lab" style="display:block;font-size:14px;color:var(--mute);margin-bottom:6px">數學單元要練哪些（可複選）</span><div class="seg" id="units"></div><p class="hint" id="unitHint"></p></div></div>
       <div class="field"><span class="lab" style="display:block;font-size:15px;color:var(--mute);margin-bottom:6px">難度</span><div class="seg" data-k="level"><button data-v="grow">由淺入深</button><button data-v="1">入門</button><button data-v="2">中等</button><button data-v="3">挑戰</button></div></div>
       <button class="reroll" id="reroll" type="button">換一組題目</button>
     </section>
@@ -263,6 +318,46 @@ const goodsName = g => g[0].replace(/^(.+?)(一.+)$/, '$2$1');
 const PLACES = ['市場', '郵局', '公園', '銀行', '醫院', '超市', '廟口', '活動中心', '圖書館', '早餐店'];
 const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
 
+/* ---------- 學生模式的情境資料 ---------- */
+const KID_GOODS = [['鉛筆一枝', 10], ['橡皮擦', 15], ['尺', 20], ['筆記本一本', 25], ['彩色筆一盒', 85], ['膠水', 20], ['剪刀', 45], ['原子筆一枝', 30], ['貼紙一張', 12], ['牛奶一瓶', 30], ['麵包', 35], ['飯糰', 28], ['果汁一瓶', 25], ['書套', 18], ['鉛筆盒', 120], ['水壺', 199], ['色紙一包', 30], ['資料夾', 22], ['便條紙一本', 16], ['三角板一組', 40], ['墊板', 50], ['蠟筆一盒', 60], ['跳繩一條', 90], ['圖畫紙一張', 5]];
+const KID_DATA = {
+  NAMES: ['小明', '小華', '小美', '阿哲', '小安', '小芸', '阿凱', '小晴', '小宇', '小婷'],
+  PLACES: ['學校', '圖書館', '公園', '操場', '書店', '文具店', '便利商店', '游泳池', '美術教室', '福利社'],
+  GOODS: KID_GOODS,
+  GOODS10: KID_GOODS.filter(g => g[1] % 10 === 0 && g[1] <= 100),
+  LIFE_Q: ['我的學校叫做：', '我是 ＿＿ 年 ＿＿ 班', '我的導師是：', '家人的電話號碼是：', '我家的地址是：', '今天第一節是什麼課：', '我平常幾點起床：', '我最喜歡的科目是：', '今天的午餐吃了：', '這個星期有什麼特別的事：', '放學以後我通常會：', '坐在我旁邊的同學是：'],
+  STEPS: [
+    ['整理書包', ['看聯絡簿和課表', '把明天要用的課本放進去', '放進鉛筆盒和水壺', '檢查作業有沒有帶', '把書包拉鍊拉好']],
+    ['寫功課', ['拿出聯絡簿', '看今天有哪些功課', '一項一項寫完', '請家人檢查和簽名', '把東西收進書包']],
+    ['到圖書館借書', ['走到圖書館', '找到想看的書', '把書拿到櫃台', '刷借書證', '把書帶回家看']],
+    ['打掃教室', ['拿出掃把', '把地上掃乾淨', '用畚箕把垃圾裝起來', '倒進垃圾桶', '把掃具放回原位']],
+    ['吃營養午餐', ['先去洗手', '拿餐具排隊', '盛飯和菜', '回座位吃完', '把餐具洗乾淨收好']],
+    ['刷牙', ['擠牙膏', '刷牙齒', '用水漱口', '沖洗牙刷', '把牙刷放回杯子']],
+    ['洗手', ['打開水龍頭', '把手弄濕', '抹上肥皂搓一搓', '用清水沖乾淨', '用毛巾擦乾']],
+    ['搭公車', ['走到公車站', '看站牌等車', '看到公車招手', '上車刷卡', '按鈴準備下車']],
+    ['澆花', ['拿出澆水壺', '把水裝滿', '走到花盆旁', '慢慢澆水', '把水壺收好']],
+    ['摺被子', ['把棉被攤平', '對摺一次', '再對摺一次', '把邊角拉整齊', '放到床頭']],
+    ['做一張卡片', ['把紙對摺', '畫上圖案', '塗上顏色', '寫下想說的話', '送給想感謝的人']],
+    ['上體育課', ['換上運動鞋', '到操場集合', '跟著老師做暖身操', '開始運動', '下課後喝水休息']],
+    ['寄信', ['把信寫好', '把信裝進信封', '寫上地址', '貼上郵票', '投進郵筒']],
+    ['洗碗', ['刮掉剩菜', '擠上洗碗精', '用菜瓜布刷洗', '用清水沖乾淨', '放到碗架上晾乾']],
+  ],
+  PACK: [
+    ['上體育課', ['運動鞋', '水壺', '毛巾', '帽子'], ['棉被', '鍋子', '雨鞋', '檯燈']],
+    ['上美勞課', ['剪刀', '膠水', '色紙', '彩色筆'], ['泳衣', '枕頭', '球鞋', '雨傘']],
+    ['去校外教學', ['水壺', '帽子', '午餐', '外套'], ['電鍋', '棉被', '掃把', '檯燈']],
+    ['去游泳', ['泳衣', '泳帽', '毛巾', '蛙鏡'], ['雨傘', '電鍋', '棉被', '課本']],
+    ['下雨天上學', ['雨傘', '雨衣', '雨鞋', '書包'], ['扇子', '太陽眼鏡', '泳帽', '電鍋']],
+    ['到圖書館借書', ['借書證', '袋子', '要還的書', '筆記本'], ['枕頭', '泳衣', '牙刷', '雨鞋']],
+    ['考試那天', ['鉛筆', '橡皮擦', '尺', '墊板'], ['玩具', '漫畫', '零食', '遊戲機']],
+    ['去爬山', ['水壺', '帽子', '運動鞋', '毛巾'], ['拖鞋', '枕頭', '鍋子', '電扇']],
+    ['去同學家過夜', ['換洗衣服', '牙刷', '睡衣', '毛巾'], ['電鍋', '掃把', '花盆', '鍋鏟']],
+    ['上音樂課', ['直笛', '音樂課本', '鉛筆', '樂譜'], ['泳衣', '雨鞋', '鍋子', '跳繩']],
+  ],
+};
+// 學生模式多出來的題型
+const KID_VARIANTS = { att: ['coding'], mem: ['backward'], exe: ['trail', 'rule', 'gridCopy'] };
+
 /* ---------- 不重複抽題 ---------- */
 function makeDecks(r) {
   const decks = {};
@@ -286,16 +381,46 @@ const VARIANTS = {
 };
 
 /* ---------- 數學單元（新版） ---------- */
+// g：年級（0＝不分年級的通用單元，長輩模式用）；lvmap：把「入門／中等／挑戰」對到題目內部的難度
 const MATH_UNITS = {
-  dec: { name: '小數加減', v: ['decH', 'decV', 'decCmp', 'decWord', 'decFill', 'decSeq'] },
-  add: { name: '整數加減', v: ['intV', 'intH'] },
-  mul: { name: '乘法', v: ['mulV', 'mulH'] },
-  div: { name: '除法', v: ['divH', 'divWord'] },
+  dec: { g: 0, name: '小數加減', v: ['decH', 'decV', 'decCmp', 'decWord', 'decFill', 'decSeq'] },
+  add: { g: 0, name: '整數加減', v: ['intV', 'intH'], lvmap: [1, 3, 4] },
+  mul: { g: 0, name: '乘法', v: ['mulV', 'mulH'] },
+  div: { g: 0, name: '除法', v: ['divH', 'divWord'] },
+  g1add: { g: 1, name: '20 以內的加減', v: ['add20', 'add20Fill'] },
+  g1num: { g: 1, name: '100 以內的數', v: ['numCmp', 'numSeq'] },
+  g2add: { g: 2, name: '二、三位數加減', v: ['intV', 'intH'], lvmap: [1, 2, 3] },
+  g2mul: { g: 2, name: '九九乘法', v: ['times', 'timesFill'] },
+  g3add: { g: 3, name: '四位數以內加減', v: ['intV', 'intH'], lvmap: [2, 3, 4] },
+  g3mul: { g: 3, name: '乘以一位數', v: ['mulV', 'mulH'] },
+  g3div: { g: 3, name: '除以一位數', v: ['divH', 'divWord'] },
+  g3dec: { g: 3, name: '一位小數', v: ['decH', 'decV', 'decCmp', 'decSeq', 'decWord'], lvmap: [1, 1, 2] },
+  g3frac: { g: 3, name: '同分母分數', v: ['fracCmp', 'fracAdd'], lvmap: [1, 1, 2] },
+  g4dec: { g: 4, name: '小數加減（到百分位）', v: ['decH', 'decV', 'decCmp', 'decWord', 'decFill', 'decSeq'] },
+  g4decmul: { g: 4, name: '小數的整數倍', v: ['decMulV', 'decMulH'] },
+  g4mul: { g: 4, name: '多位數乘除', v: ['mul2V', 'div3H'] },
+  g4frac: { g: 4, name: '假分數、帶分數', v: ['fracConv', 'fracAdd'], lvmap: [2, 3, 3] },
+  g4mix: { g: 4, name: '四則混合計算', v: ['mixed'] },
+  g4round: { g: 4, name: '概數', v: ['round'] },
+  g5fac: { g: 5, name: '因數與倍數', v: ['factors', 'multiples'] },
+  g5frac: { g: 5, name: '異分母分數加減', v: ['fracDiff', 'fracEq'] },
+  g5fmul: { g: 5, name: '分數乘法', v: ['fracMul'] },
+  g5decmul: { g: 5, name: '小數乘法', v: ['decMul2'] },
+  g5pct: { g: 5, name: '百分率', v: ['pct'] },
+  g6gcd: { g: 6, name: '最大公因數、最小公倍數', v: ['gcdlcm'] },
+  g6frac: { g: 6, name: '分數除法', v: ['fracDiv', 'fracMul'] },
+  g6decdiv: { g: 6, name: '小數除法', v: ['decDiv'] },
+  g6ratio: { g: 6, name: '比與比值', v: ['ratio'] },
+  g6speed: { g: 6, name: '速度', v: ['speed'] },
 };
-const MATH_ORDER = ['dec', 'add', 'mul', 'div'];
+const unitsOf = g => Object.keys(MATH_UNITS).filter(u => MATH_UNITS[u].g === g);
 // n 以「百分之一」為單位的整數，避免小數誤差
 const dstr = n => (n / 100).toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
-const CIRC = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+const CIRC = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const fTok = (n, d, mixed) => (n % d === 0 ? String(n / d) : mixed && n > d ? { w: String(Math.floor(n / d)), n: String(n % d), d: String(d) } : { n: String(n), d: String(d) });
+const fStr = (n, d, mixed) => (n % d === 0 ? String(n / d) : mixed && n > d ? `${Math.floor(n / d)}又${n % d}/${d}` : `${n}/${d}`);
+const tokStr = t => (typeof t === 'string' ? t : (t.w ? t.w + '又' : '') + t.n + '/' + t.d);
 function decPair(lv, r, sub) {
   for (let i = 0; i < 60; i++) {
     let A, B;
@@ -320,13 +445,15 @@ function decPair(lv, r, sub) {
   }
   return sub ? [570, 230] : [320, 450];
 }
-function intPair(lv, r, sub) {
-  for (let i = 0; i < 60; i++) {
+// L：1 二位數不進位、2 二位數進退位、3 三位數、4 四位數
+function intPair(L, r, sub) {
+  for (let i = 0; i < 80; i++) {
     let A, B;
-    if (lv === 1) {
+    if (L === 1) {
       if (sub) { const t1 = r.int(2, 9), t2 = r.int(1, t1 - 1), o1 = r.int(1, 9), o2 = r.int(0, o1); A = t1 * 10 + o1; B = t2 * 10 + o2; }
       else { const t1 = r.int(1, 7), t2 = r.int(1, 8 - t1), o1 = r.int(0, 8), o2 = r.int(1, 9 - o1); A = t1 * 10 + o1; B = t2 * 10 + o2; }
-    } else if (lv === 2) { A = r.int(120, 899); B = r.int(25, 499); if (sub ? A % 10 >= B % 10 : A % 10 + B % 10 < 10) continue; }
+    } else if (L === 2) { A = r.int(21, 95); B = r.int(13, 78); if (sub ? A % 10 >= B % 10 : A % 10 + B % 10 < 10) continue; }
+    else if (L === 3) { A = r.int(120, 899); B = r.int(25, 499); if (sub ? A % 10 >= B % 10 : A % 10 + B % 10 < 10) continue; }
     else { A = r.int(1200, 8999); B = r.int(150, 4999); }
     if (sub && A <= B) continue;
     return [A, B];
@@ -337,31 +464,121 @@ function intPair(lv, r, sub) {
 function genMath(v, lv, r, ctx, T) {
   const S = ctx.small;
   const num = (arr, f) => arr.map((q, i) => `${CIRC[i]} ${f(q)}`).join('　');
-  /* 小數加減 */
-  if (v === 'decH') {
-    const qs = Array.from({ length: 6 }, (_, i) => { const sub = i % 2 === 1, [A, B] = decPair(lv, r, sub); return [`${dstr(A)} ${sub ? '－' : '＋'} ${dstr(B)} ＝ ＿＿＿`, dstr(sub ? A - B : A + B)]; });
-    return T('小數加減（橫式）', '算一算，把答案寫在線上。記得小數點要對齊再算。', [{ type: 'grid2', k: 0.9, items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], '小數加減（橫式）：' + num(qs, q => q[1]));
+  // 產生 n 題不重複的題目；f 回傳 [題目, 答案]，題目可以是字串或 token 陣列（含分數）
+  const many = (n, f) => { const out = [], seen = new Set(); let g = 0; while (out.length < n && g++ < 400) { const q = f(out.length); if (!q) continue; const k = JSON.stringify(q[0]); if (seen.has(k)) continue; seen.add(k); out.push(q); } return out; };
+  const G = (title, guide, qs, o = {}) => T(title, guide, [qs.some(q => Array.isArray(q[0]))
+    ? { type: 'expr', k: o.k, items: qs.map((q, i) => [CIRC[i] + ' '].concat(q[0])) }
+    : { type: 'grid2', k: o.k, items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], title + '：' + num(qs, q => q[1]));
+  const L1 = (title, guide, qs, blank) => T(title, guide, [{ type: 'lines', items: qs.flatMap((q, i) => [{ t: `${i + 1}. ${q[0]}`, q: 1 }, blank || '　　算式：＿＿＿＿＿＿＿＿＿＿　答：＿＿＿＿']) }], title + '：' + num(qs, q => q[1]));
+  const VT = (title, guide, qs, o = {}) => T(title, guide, [Object.assign({ type: 'vert', cols: S ? 3 : 4, items: qs }, o)], title + '：' + num(qs, q => q.ans));
+  const nV = S ? 6 : 8;
+
+  /* ===== 一年級 ===== */
+  if (v === 'add20') {
+    const qs = many(8, i => {
+      const sub = i % 2 === 1; let a, b;
+      if (lv === 1) { if (sub) { a = r.int(3, 10); b = r.int(1, a - 1); } else { a = r.int(1, 8); b = r.int(1, 10 - a); } }
+      else if (lv === 2) { if (sub) { a = r.int(12, 19); b = r.int(1, a % 10); } else { a = r.int(10, 17); b = r.int(1, 9 - a % 10); } }
+      else { if (sub) { a = r.int(11, 18); b = r.int(a % 10 + 1, 9); } else { a = r.int(3, 9); b = r.int(11 - a, 9); } }
+      return [`${a} ${sub ? '－' : '＋'} ${b} ＝ ＿＿＿`, sub ? a - b : a + b];
+    });
+    return G('20 以內的加減', '算一算，把答案寫在線上。可以用手指或畫圈圈幫忙。', qs);
   }
-  if (v === 'decV') {
-    const n = S ? 6 : 8;
-    const qs = Array.from({ length: n }, (_, i) => { const sub = i % 2 === 1, [A, B] = decPair(lv, r, sub); return { a: dstr(A), b: dstr(B), op: sub ? '－' : '＋', ans: dstr(sub ? A - B : A + B) }; });
-    return T('小數加減（直式）', '用直式算算看。小數點已經對齊了，答案也要記得點上小數點。', [{ type: 'vert', cols: S ? 3 : 4, items: qs }], '小數加減（直式）：' + num(qs, q => q.ans));
+  if (v === 'add20Fill') {
+    const qs = many(6, i => { const hi = lv === 1 ? 10 : 20, s = r.int(lv === 1 ? 4 : 9, hi), a = r.int(1, s - 1); return i % 2 ? [`${s} －（　　）＝ ${s - a}`, a] : [`${a} ＋（　　）＝ ${s}`, s - a]; });
+    return G('加減填空', '括號裡該填多少？想一想再寫進去。', qs);
   }
+  if (v === 'numCmp') {
+    const hi = lv === 1 ? 20 : lv === 2 ? 50 : 100;
+    const qs = many(6, () => { const a = r.int(lv === 3 ? 11 : 1, hi); let b = lv === 3 && r() < 0.5 ? (a % 10) * 10 + Math.floor(a / 10) : a + r.pick([-10, -3, -2, -1, 1, 2, 3, 10]); if (b < 1 || b > hi || a === b) return null; return [`${a}　○　${b}`, `${a} ${a > b ? '＞' : '＜'} ${b}`]; });
+    return G('比大小', '比比看哪一個數比較大，在 ○ 裡填上 ＞ 或 ＜。', qs);
+  }
+  if (v === 'numSeq') {
+    const [start, step] = lv === 1 ? r.pick([[r.int(3, 12), 1], [r.pick([2, 4, 10]), 2], [r.int(12, 20), -1]]) : lv === 2 ? r.pick([[r.pick([5, 10, 15]), 5], [r.pick([10, 20, 30]), 10], [r.int(21, 40), 2]]) : r.pick([[r.pick([90, 95, 100]), -5], [r.int(60, 99), -2], [r.pick([7, 13, 24]), 10], [100, -10]]);
+    const seq = [start]; for (let i = 1; i < 7; i++) seq.push(seq[i - 1] + step);
+    return T('數字接龍', `從 ${start} 開始，每次${step > 0 ? '多' : '少'} ${Math.abs(step)}，一格一格往下寫。`, [{ type: 'seq', rows: [[String(start), '', '', '', '', '', '']] }], `數字接龍：${seq.join('、')}`);
+  }
+
+  /* ===== 二年級：九九乘法 ===== */
+  if (v === 'times' || v === 'timesFill') {
+    const tabs = lv === 1 ? [2, 5, 10] : lv === 2 ? [2, 3, 4, 5, 6] : [6, 7, 8, 9];
+    if (v === 'times') return G('九九乘法', '背一背九九乘法，把答案寫在線上。', many(8, () => { const a = r.pick(tabs), b = r.int(lv === 1 ? 1 : 2, 9); return [`${a} × ${b} ＝ ＿＿＿`, a * b]; }));
+    return G('乘法填空', '幾乘以幾會得到後面的數？把括號填起來。', many(6, () => { const a = r.pick(tabs), b = r.int(2, 9); return [`${a} ×（　　）＝ ${a * b}`, b]; }));
+  }
+
+  /* ===== 整數加減乘除 ===== */
+  if (v === 'intV') return VT('加減法（直式）', '用直式算算看，個位對個位、十位對十位。', Array.from({ length: nV }, (_, i) => { const sub = i % 2 === 1, [A, B] = intPair(lv, r, sub); return { a: String(A), b: String(B), op: sub ? '－' : '＋', ans: String(sub ? A - B : A + B) }; }));
+  if (v === 'intH') return G('加減法（橫式）', '算一算，把答案寫在線上。', many(6, i => { const sub = i % 2 === 1, [A, B] = intPair(lv, r, sub); return [`${A} ${sub ? '－' : '＋'} ${B} ＝ ＿＿＿`, sub ? A - B : A + B]; }), { k: 0.9 });
+  if (v === 'mulV') return VT('乘法（直式）', '用直式算算看，從個位開始乘，進位的數字可以寫小小的在旁邊。', Array.from({ length: nV }, () => {
+    let A, B;
+    if (lv === 1) { B = r.int(2, 4); A = r.int(1, Math.floor(9 / B)) * 10 + r.int(1, Math.floor(9 / B)); }
+    else if (lv === 2) { A = r.int(13, 98); B = r.int(3, 9); }
+    else { A = r.int(112, 899); B = r.int(2, 9); }
+    return { a: String(A), b: String(B), op: '×', ans: String(A * B) };
+  }), { ra: 1 });
+  if (v === 'mulH') return G('乘法（心算）', '想一想九九乘法，把答案寫在線上。', many(6, () => {
+    let A, B;
+    if (lv === 1) { A = r.int(2, 9); B = r.int(2, 9); }
+    else if (lv === 2) { A = r.int(2, 9) * 10; B = r.int(2, 9); }
+    else { A = r.pick([12, 15, 21, 25, 32, 41, 50, 200, 300]); B = r.int(2, 6); }
+    return [`${A} × ${B} ＝ ＿＿＿`, A * B];
+  }));
+  if (v === 'mul2V') return VT('乘法（乘以二位數）', '用直式算算看，先乘個位、再乘十位，最後加起來。', Array.from({ length: S ? 3 : 4 }, () => {
+    const A = lv === 3 ? r.int(112, 689) : r.int(12, 89), B = lv === 1 ? r.int(2, 9) * 10 : r.int(12, 79);
+    return { a: String(A), b: String(B), op: '×', ans: String(A * B) };
+  }), { ra: 1, space: 4.2 });
+  if (v === 'divH') {
+    const qs = many(6, () => {
+      const d = r.int(2, 9);
+      if (lv === 1) { const q = r.int(2, 9); return [`${d * q} ÷ ${d} ＝ ＿＿＿`, String(q)]; }
+      const q = lv === 2 ? r.int(2, 9) : r.int(11, 99), m = r.int(1, d - 1);
+      return [`${d * q + m} ÷ ${d} ＝ ＿＿ … ＿＿`, `${q} … ${m}`];
+    });
+    return G(lv === 1 ? '除法' : '有餘數的除法', lv === 1 ? '想一想九九乘法，把答案寫在線上。' : '算出商和餘數，寫在線上。餘數要比除數小。', qs, { k: 0.9 });
+  }
+  if (v === 'div3H') return G('除法（多位數）', '算出商和餘數，寫在線上。可以在旁邊用直式計算。', many(6, () => {
+    const d = lv === 3 ? r.pick([10, 20, 30, 40, 50, 11, 12, 15, 25]) : r.int(2, 9), q = lv === 1 ? r.int(11, Math.floor(99 / d)) : lv === 2 ? r.int(Math.ceil(100 / d), Math.floor(999 / d)) : r.int(4, Math.floor(999 / d));
+    if (q < 2) return null; const m = r.int(0, d - 1);
+    return [`${d * q + m} ÷ ${d} ＝ ＿＿ … ＿＿`, `${q} … ${m}`];
+  }), { k: 0.9 });
+  if (v === 'divWord') {
+    const TPL = [['顆糖果', '顆', '包'], ['枝鉛筆', '枝', '盒'], ['個橘子', '個', '袋'], ['張貼紙', '張', '份'], ['塊餅乾', '塊', '盤']];
+    return L1('除法應用題', '先讀題目，再把算式和答案寫下來。', ctx.drawN('divWord', TPL, 2).map(t => {
+      const d = r.int(lv === 1 ? 2 : 3, lv === 3 ? 9 : 6), q = lv === 3 ? r.int(11, 30) : r.int(3, 9), m = lv === 1 ? 0 : r.int(1, d - 1), n = d * q + m;
+      return [`有 ${n} ${t[0]}，每 ${d} ${t[1]}裝一${t[2]}，可以裝幾${t[2]}？${m ? `還剩下幾${t[1]}？` : ''}`, `${n} ÷ ${d} ＝ ${q}${m ? ` … ${m}` : ''}，${q} ${t[2]}${m ? `剩 ${m} ${t[1]}` : ''}`];
+    }));
+  }
+  if (v === 'mixed') return G('四則混合計算', '先算括號裡面，再算乘除，最後算加減。一步一步寫下來。', many(S ? 4 : 6, i => {
+    const t = lv === 1 ? i % 2 : lv === 2 ? 2 + i % 2 : 4 + i % 3, a = r.int(2, 9), b = r.int(2, 9), c = r.int(2, 9);
+    if (t === 0) { const x = r.int(5, 40); return [`${x} ＋ ${a} × ${b} ＝ ＿＿＿`, x + a * b]; }
+    if (t === 1) { const x = r.int(2, a * b - 1); return [`${a} × ${b} － ${x} ＝ ＿＿＿`, a * b - x]; }
+    if (t === 2) { const x = r.int(b + 5, 60); return [`${x} － ${a * b} ÷ ${a} ＝ ＿＿＿`, x - b]; }
+    if (t === 3) { const x = r.int(3, 20), y = r.int(2, 15); return [`（${x} ＋ ${y}）× ${a} ＝ ＿＿＿`, (x + y) * a]; }
+    if (t === 4) { const d = r.int(2, 9); return [`${a} × ${b} ＋ ${c} × ${d} ＝ ＿＿＿`, a * b + c * d]; }
+    if (t === 5) { const y = r.int(3, 30); return [`（${a * b + y} － ${y}）÷ ${a} ＝ ＿＿＿`, b]; }
+    const x = r.int(40, 99), y = r.int(5, 18), z = r.int(5, 18); return [`${x} －（${y} ＋ ${z}）＝ ＿＿＿`, x - y - z];
+  }), { k: 0.86 });
+  if (v === 'round') {
+    const P = lv === 1 ? [['十', 10, 100, 9999], ['百', 100, 1000, 9999]] : lv === 2 ? [['百', 100, 1000, 99999], ['千', 1000, 10000, 99999]] : [['千', 1000, 100000, 999999], ['萬', 10000, 100000, 9999999]];
+    const qs = many(4, () => { const p = r.pick(P), n = r.int(p[2], p[3]); if (n % p[1] === 0) return null; return [`把 ${n} 用四捨五入法取概數到${p[0]}位`, Math.round(n / p[1]) * p[1]]; });
+    return L1('概數', '看看指定那一位的「右邊一位」，4 以下捨去、5 以上進位。', qs, '　　答：大約是 ＿＿＿＿＿＿＿＿');
+  }
+
+  /* ===== 小數 ===== */
+  if (v === 'decH') return G('小數加減（橫式）', '算一算，把答案寫在線上。記得小數點要對齊再算。', many(6, i => { const sub = i % 2 === 1, [A, B] = decPair(lv, r, sub); return [`${dstr(A)} ${sub ? '－' : '＋'} ${dstr(B)} ＝ ＿＿＿`, dstr(sub ? A - B : A + B)]; }), { k: 0.9 });
+  if (v === 'decV') return VT('小數加減（直式）', '用直式算算看。小數點已經對齊了，答案也要記得點上小數點。', Array.from({ length: nV }, (_, i) => { const sub = i % 2 === 1, [A, B] = decPair(lv, r, sub); return { a: dstr(A), b: dstr(B), op: sub ? '－' : '＋', ans: dstr(sub ? A - B : A + B) }; }));
   if (v === 'decCmp') {
-    const qs = [], seen = new Set();
-    let guard = 0;
-    while (qs.length < 6 && guard++ < 80) {
-      let A, B, sa, sb;
+    const qs = many(6, i => {
+      let A, B;
       if (lv === 1) { A = r.int(1, 99) * 10; B = A + r.pick([-30, -20, -10, 10, 20, 30, 100, -100]); }
       else if (lv === 2) { A = r.int(1, 199) * 10; B = A + r.pick([-110, -90, -10, 10, 90, 110, 200]); }
       else { A = r.int(10, 999); B = A + r.pick([-90, -9, -5, -1, 1, 5, 9, 10, 90]); }
-      if (B <= 0) continue;
-      sa = dstr(A); sb = dstr(B);
-      if (lv === 3 && qs.length === 2) { A = r.int(1, 99) * 10; B = A; sa = dstr(A); sb = (B / 100).toFixed(2); }
-      if (seen.has(sa + sb)) continue; seen.add(sa + sb);
-      qs.push([`${sa}　○　${sb}`, `${sa} ${A > B ? '＞' : A < B ? '＜' : '＝'} ${sb}`]);
-    }
-    return T('小數比大小', '比比看哪一個大，在 ○ 裡填上 ＞、＜ 或 ＝。', [{ type: 'grid2', items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], '小數比大小：' + num(qs, q => q[1]));
+      if (B <= 0) return null;
+      let sa = dstr(A), sb = dstr(B);
+      if (lv === 3 && i === 2) { A = r.int(1, 99) * 10; B = A; sa = dstr(A); sb = (B / 100).toFixed(2); }
+      return [`${sa}　○　${sb}`, `${sa} ${A > B ? '＞' : A < B ? '＜' : '＝'} ${sb}`];
+    });
+    return G('小數比大小', '比比看哪一個大，在 ○ 裡填上 ＞、＜ 或 ＝。', qs);
   }
   if (v === 'decWord') {
     const TPL = [
@@ -374,18 +591,14 @@ function genMath(v, lv, r, ctx, T) {
       [1, (a, b) => `一袋米重 ${a} 公斤，煮飯用掉 ${b} 公斤，還剩下幾公斤？`, '公斤'],
       [0, (a, b) => `紅色繩子長 ${a} 公尺，藍色繩子長 ${b} 公尺，接起來一共有多長？`, '公尺'],
     ];
-    const qs = ctx.drawN('decWord', TPL, 2).map(t => { const [A, B] = decPair(lv, r, !!t[0]); return [t[1](dstr(A), dstr(B)), `${dstr(A)} ${t[0] ? '－' : '＋'} ${dstr(B)} ＝ ${dstr(t[0] ? A - B : A + B)} ${t[2]}`]; });
-    return T('小數應用題', '先讀題目，想想要用加法還是減法，再把算式和答案寫下來。', [{ type: 'lines', items: qs.flatMap((q, i) => [{ t: `${i + 1}. ${q[0]}`, q: 1 }, '　　算式：＿＿＿＿＿＿＿＿＿＿　答：＿＿＿＿']) }], '小數應用題：' + qs.map((q, i) => `${CIRC[i]} ${q[1]}`).join('　'));
+    return L1('小數應用題', '先讀題目，想想要用加法還是減法，再把算式和答案寫下來。', ctx.drawN('decWord', TPL, 2).map(t => { let A, B, tries = 0; do { [A, B] = decPair(lv, r, !!t[0]); } while (A >= 1000 && tries++ < 40); return [t[1](dstr(A), dstr(B)), `${dstr(A)} ${t[0] ? '－' : '＋'} ${dstr(B)} ＝ ${dstr(t[0] ? A - B : A + B)} ${t[2]}`]; }));
   }
-  if (v === 'decFill') {
-    const qs = Array.from({ length: 4 }, (_, i) => {
-      const t = lv === 3 ? i % 3 : i % 2, [A, B] = decPair(lv, r, t > 0);
-      if (t === 0) return [`${dstr(A)} ＋（　　）＝ ${dstr(A + B)}`, dstr(B)];
-      if (t === 1) return [`${dstr(A)} －（　　）＝ ${dstr(A - B)}`, dstr(B)];
-      return [`（　　）－ ${dstr(B)} ＝ ${dstr(A - B)}`, dstr(A)];
-    });
-    return T('小數填空', '括號裡該填哪個小數？想一想再寫進去。', [{ type: 'grid2', k: 0.9, items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], '小數填空：' + num(qs, q => q[1]));
-  }
+  if (v === 'decFill') return G('小數填空', '括號裡該填哪個小數？想一想再寫進去。', many(4, i => {
+    const t = lv === 3 ? i % 3 : i % 2, [A, B] = decPair(lv, r, t > 0);
+    if (t === 0) return [`${dstr(A)} ＋（　　）＝ ${dstr(A + B)}`, dstr(B)];
+    if (t === 1) return [`${dstr(A)} －（　　）＝ ${dstr(A - B)}`, dstr(B)];
+    return [`（　　）－ ${dstr(B)} ＝ ${dstr(A - B)}`, dstr(A)];
+  }), { k: 0.9 });
   if (v === 'decSeq') {
     const [start, step] = lv === 1 ? r.pick([[r.pick([10, 20, 50]), 20], [r.pick([10, 30]), 30], [r.pick([50, 100]), 50], [r.pick([20, 40]), 10]])
       : lv === 2 ? r.pick([[r.pick([60, 70, 80]), 40], [r.pick([500, 620, 710]), -30], [r.pick([150, 270]), 60], [r.pick([400, 510]), -40]])
@@ -393,70 +606,161 @@ function genMath(v, lv, r, ctx, T) {
     const seq = [start]; for (let i = 1; i < 7; i++) seq.push(seq[i - 1] + step);
     return T('小數接龍', `從 ${dstr(start)} 開始，每次${step > 0 ? '加' : '減'} ${dstr(Math.abs(step))}，一格一格往下寫。`, [{ type: 'seq', rows: [[dstr(start), '', '', '', '', '', '']] }], `小數接龍：${seq.map(dstr).join('、')}`);
   }
-  /* 整數加減 */
-  if (v === 'intV') {
-    const n = S ? 6 : 8;
-    const qs = Array.from({ length: n }, (_, i) => { const sub = i % 2 === 1, [A, B] = intPair(lv, r, sub); return { a: String(A), b: String(B), op: sub ? '－' : '＋', ans: String(sub ? A - B : A + B) }; });
-    return T('加減法（直式）', '用直式算算看，個位對個位、十位對十位。', [{ type: 'vert', cols: S ? 3 : 4, items: qs }], '加減法（直式）：' + num(qs, q => q.ans));
+  if (v === 'decMulV') return VT('小數乘以整數（直式）', '先當成整數來乘，再看被乘數有幾位小數，把小數點點回去。', Array.from({ length: nV }, () => {
+    const A = lv === 1 ? r.int(11, 99) * 10 : lv === 2 ? r.int(101, 299) * 10 : r.int(105, 999), B = r.int(2, lv === 1 ? 5 : 9);
+    if (A % 100 === 0) return { a: dstr(A + 30), b: String(B), op: '×', ans: dstr((A + 30) * B) };
+    return { a: dstr(A), b: String(B), op: '×', ans: dstr(A * B) };
+  }), { ra: 1 });
+  if (v === 'decMulH') return G('小數的整數倍（心算）', '想一想：0.3 的 4 倍，就是 4 個 0.3。把答案寫在線上。', many(6, () => {
+    const A = lv === 1 ? r.int(1, 9) * 10 : lv === 2 ? r.pick([12, 15, 21, 25, 32, 45]) * 10 : r.pick([25, 5, 12, 15, 75, 125, 8]), B = r.int(2, lv === 3 ? 8 : 9);
+    return [`${dstr(A)} × ${B} ＝ ＿＿＿`, dstr(A * B)];
+  }));
+  if (v === 'decMul2') return G('小數乘法', '先當成整數來乘，再數一數兩個數一共有幾位小數，把小數點點回去。', many(6, () => {
+    // 兩個數都是「十分之幾」，乘起來剛好是百分之幾
+    const a = lv === 1 ? r.int(1, 9) : lv === 2 ? r.int(11, 49) : r.int(11, 99), b = lv === 3 ? r.int(11, 35) : r.int(2, 9);
+    if (a % 10 === 0 || b % 10 === 0) return null;
+    return [`${dstr(a * 10)} × ${dstr(b * 10)} ＝ ＿＿＿`, dstr(a * b)];
+  }), { k: 0.9 });
+  if (v === 'decDiv') return G('小數除法', '把除數變成整數（被除數也要跟著移動小數點），再用直式算。', many(6, () => {
+    let D, Q;
+    if (lv === 1) { D = r.int(2, 9) * 100; Q = r.int(2, 49) * 10; }
+    else if (lv === 2) { D = r.int(2, 9) * 10; Q = r.int(2, 15) * 100; }
+    else { D = r.pick([25, 50, 75, 120, 150, 5, 20]); Q = r.int(2, 48) * (r() < 0.5 ? 10 : 100); }
+    const N = D * Q / 100; if (!Number.isInteger(N) || N === D) return null;
+    return [`${dstr(N)} ÷ ${dstr(D)} ＝ ＿＿＿`, dstr(Q)];
+  }), { k: 0.9 });
+
+  /* ===== 分數 ===== */
+  if (v === 'fracCmp') return G('分數比大小', lv === 1 ? '分母一樣的時候，分子比較大的分數就比較大。在 ○ 裡填上 ＞、＜ 或 ＝。' : '想一想：把一樣大的東西平分成越多份，每一份就越小。在 ○ 裡填上 ＞ 或 ＜。', many(6, i => {
+    if (lv >= 2 && i % 2) { const a = r.int(2, 10); let b = r.int(2, 10); if (a === b) return null; return [[fTok(1, a), '　○　', fTok(1, b)], `1/${a} ${a < b ? '＞' : '＜'} 1/${b}`]; }
+    const d = r.int(3, 12), a = r.int(1, d - 1), b = r.int(1, d - 1); if (a === b) return null;
+    return [[fTok(a, d), '　○　', fTok(b, d)], `${a}/${d} ${a > b ? '＞' : '＜'} ${b}/${d}`];
+  }));
+  if (v === 'fracAdd') return G('同分母分數加減', lv === 3 ? '分母一樣時，分母不變，整數和整數算、分子和分子算。' : '分母一樣時，分母不變，把分子加起來或減掉。', many(6, i => {
+    const sub = i % 2 === 1, d = r.int(lv === 1 ? 4 : 3, lv === 1 ? 10 : 9);
+    let A, B;
+    if (lv === 1) { if (sub) { A = r.int(2, d - 1); B = r.int(1, A - 1); } else { A = r.int(1, d - 2); B = r.int(1, d - 1 - A); } }
+    else if (lv === 2) { if (sub) { A = r.int(d + 1, 2 * d - 1); B = r.int(1, d - 1); } else { A = r.int(2, d - 1); B = r.int(d - A + 1, d - 1); } }
+    else { A = r.int(1, 4) * d + r.int(1, d - 1); B = r.int(1, 3) * d + r.int(1, d - 1); if (sub && A <= B) return null; }
+    const R = sub ? A - B : A + B; if (R <= 0) return null;
+    const mx = lv === 3;
+    return [[fTok(A, d, mx), sub ? ' － ' : ' ＋ ', fTok(B, d, mx), ' ＝ ＿＿＿'], R > d && R % d ? `${fStr(R, d)}（${fStr(R, d, true)}）` : fStr(R, d)];
+  }));
+  if (v === 'fracConv') return G('假分數和帶分數', '假分數換成帶分數、帶分數換成假分數，把答案寫在線上。', many(6, i => {
+    if (lv === 3 && i % 3 === 2) { const d = r.pick([2, 5, 10, 100]), n = r.int(1, d - 1); if (gcd(n, d) !== 1 && d !== 10 && d !== 100) return null; return [[fTok(n, d), ' ＝ ＿＿＿（寫成小數）'], dstr(n * 100 / d)]; }
+    const d = r.int(2, 9), n = r.int(1, lv === 2 ? 3 : 6) * d + r.int(1, d - 1);
+    return i % 2 ? [[fTok(n, d, true), ' ＝ ＿＿＿（假分數）'], fStr(n, d)] : [[fTok(n, d), ' ＝ ＿＿＿（帶分數）'], fStr(n, d, true)];
+  }));
+  if (v === 'fracEq') return G('等值分數', '分子和分母同時乘以（或除以）一樣的數，分數的大小不變。把括號填起來。', many(6, i => {
+    const d = r.int(2, lv === 1 ? 6 : 9), n = r.int(1, d - 1); if (gcd(n, d) !== 1) return null; const m = r.int(2, lv === 3 ? 9 : 5);
+    if (i % 2) return [[fTok(n * m, d * m), ' ＝ ', { n: '（　）', d: String(d) }], n];
+    return [[fTok(n, d), ' ＝ ', { n: '（　）', d: String(d * m) }], n * m];
+  }));
+  if (v === 'fracDiff') return G('異分母分數加減', '先通分，把分母變成一樣，再把分子加起來或減掉。答案要約成最簡分數。', many(S ? 4 : 6, i => {
+    const sub = i % 2 === 1; let d1, d2;
+    if (lv === 1) { d1 = r.int(2, 6); d2 = d1 * r.int(2, 3); } else { d1 = r.int(2, 9); d2 = r.int(2, 9); if (d1 === d2) return null; }
+    if (r() < 0.5) [d1, d2] = [d2, d1];
+    let n1 = r.int(1, d1 - 1), n2 = r.int(1, d2 - 1); if (gcd(n1, d1) !== 1 || gcd(n2, d2) !== 1) return null;
+    if (lv === 3 && r() < 0.5) n1 += d1 * r.int(1, 2);
+    const cd = d1 * d2 / gcd(d1, d2), a = n1 * cd / d1, b = n2 * cd / d2; if (sub && a <= b) return null;
+    const R = sub ? a - b : a + b, g = gcd(R, cd);
+    return [[fTok(n1, d1, true), sub ? ' － ' : ' ＋ ', fTok(n2, d2), ' ＝ ＿＿＿'], fStr(R / g, cd / g, true)];
+  }));
+  if (v === 'fracMul' || v === 'fracDiv') {
+    const div = v === 'fracDiv';
+    return G(div ? '分數除法' : '分數乘法', div ? '除以一個分數，等於乘以它的倒數（分子分母顛倒）。答案要約成最簡分數。' : '分子乘分子、分母乘分母，能約分的先約分。答案要約成最簡分數。', many(S ? 4 : 6, i => {
+      const d1 = r.int(2, 9), n1 = r.int(1, lv === 3 ? 2 * d1 : d1 - 1); if (gcd(n1, d1) !== 1) return null;
+      let n2, d2;
+      if (lv === 1 || (lv === 3 && i % 3 === 0)) { n2 = r.int(2, 9); d2 = 1; } else { d2 = r.int(2, 9); n2 = r.int(1, d2 - 1); if (gcd(n2, d2) !== 1) return null; }
+      const N = div ? n1 * d2 : n1 * n2, Dn = div ? d1 * n2 : d1 * d2, g = gcd(N, Dn);
+      const first = lv === 3 && i % 3 === 0 && div ? [String(n2), ' ÷ ', fTok(n1, d1)] : [fTok(n1, d1), div ? ' ÷ ' : ' × ', fTok(n2, d2)];
+      const res = lv === 3 && i % 3 === 0 && div ? [n2 * d1, n1] : [N, Dn], g2 = gcd(res[0], res[1]);
+      return [first.concat([' ＝ ＿＿＿']), fStr(res[0] / g2, res[1] / g2, true)];
+    }));
   }
-  if (v === 'intH') {
-    const qs = Array.from({ length: 6 }, (_, i) => { const sub = i % 2 === 1, [A, B] = intPair(lv, r, sub); return [`${A} ${sub ? '－' : '＋'} ${B} ＝ ＿＿＿`, sub ? A - B : A + B]; });
-    return T('加減法（橫式）', '算一算，把答案寫在線上。', [{ type: 'grid2', k: 0.9, items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], '加減法（橫式）：' + num(qs, q => q[1]));
+
+  /* ===== 五、六年級 ===== */
+  const factorsOf = n => { const f = []; for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i); return f; };
+  if (v === 'factors') {
+    const pool = lv === 1 ? [6, 8, 10, 12, 15, 16, 18, 20] : lv === 2 ? [18, 24, 28, 30, 32, 36, 40] : [36, 42, 48, 54, 60, 72];
+    const [a, b] = r.sample(pool, 2), c = r.pick(pool.filter(x => x !== a && x !== b));
+    const com = factorsOf(a).filter(x => b % x === 0);
+    return T('因數', '能把一個數「整除」的數，就是它的因數。從 1 開始一個一個試試看。', [{ type: 'lines', items: [{ t: `1. 寫出 ${c} 的所有因數：`, q: 1 }, '　　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿', { t: `2. ${a} 和 ${b} 的公因數有哪些？`, q: 1 }, '　　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿'] }], `因數：① ${factorsOf(c).join('、')}　② ${com.join('、')}`);
   }
-  /* 乘法 */
-  if (v === 'mulV') {
-    const n = S ? 6 : 8;
-    const qs = Array.from({ length: n }, () => {
-      let A, B;
-      if (lv === 1) { B = r.int(2, 4); A = r.int(1, Math.floor(9 / B)) * 10 + r.int(1, Math.floor(9 / B)); }
-      else if (lv === 2) { A = r.int(13, 98); B = r.int(3, 9); }
-      else { A = r.int(112, 899); B = r.int(2, 9); }
-      return { a: String(A), b: String(B), op: '×', ans: String(A * B) };
-    });
-    return T('乘法（直式）', '用直式算算看，從個位開始乘，進位的數字可以寫小小的在旁邊。', [{ type: 'vert', cols: S ? 3 : 4, items: qs }], '乘法（直式）：' + num(qs, q => q.ans));
+  if (v === 'multiples') {
+    const a = r.int(lv === 1 ? 2 : 4, lv === 1 ? 6 : 9); let b = r.int(2, lv === 3 ? 12 : 8); if (a === b) b = a + 1;
+    const c = r.int(lv === 1 ? 3 : 6, lv === 3 ? 15 : 9), l = a * b / gcd(a, b);
+    return T('倍數', '一個數的 1 倍、2 倍、3 倍……都是它的倍數。', [{ type: 'lines', items: [{ t: `1. 寫出 ${c} 的倍數，從小到大寫 6 個：`, q: 1 }, '　　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿', { t: `2. ${a} 和 ${b} 的公倍數，最小的是多少？`, q: 1 }, '　　答：＿＿＿＿＿＿'] }], `倍數：① ${[1, 2, 3, 4, 5, 6].map(k => c * k).join('、')}　② ${l}`);
   }
-  if (v === 'mulH') {
-    const seen = new Set(), qs = [];
-    let guard = 0;
-    while (qs.length < 6 && guard++ < 80) {
-      let A, B;
-      if (lv === 1) { A = r.int(2, 9); B = r.int(2, 9); }
-      else if (lv === 2) { A = r.int(2, 9) * 10; B = r.int(2, 9); }
-      else { A = r.pick([12, 15, 21, 25, 32, 41, 50, 200, 300]); B = r.int(2, 6); }
-      if (seen.has(A + 'x' + B)) continue; seen.add(A + 'x' + B);
-      qs.push([`${A} × ${B} ＝ ＿＿＿`, A * B]);
-    }
-    return T('乘法（心算）', '想一想九九乘法，把答案寫在線上。', [{ type: 'grid2', items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], '乘法（心算）：' + num(qs, q => q[1]));
-  }
-  /* 除法 */
-  if (v === 'divH') {
-    const qs = Array.from({ length: 6 }, () => {
-      const d = r.int(2, 9);
-      if (lv === 1) { const q = r.int(2, 9); return [`${d * q} ÷ ${d} ＝ ＿＿＿`, String(q)]; }
-      const q = lv === 2 ? r.int(2, 9) : r.int(11, 99), m = r.int(1, d - 1);
-      return [`${d * q + m} ÷ ${d} ＝ ＿＿ … ＿＿`, `${q} … ${m}`];
-    });
-    return T(lv === 1 ? '除法' : '有餘數的除法', lv === 1 ? '想一想九九乘法，把答案寫在線上。' : '算出商和餘數，寫在線上。餘數要比除數小。', [{ type: 'grid2', k: 0.9, items: qs.map((q, i) => `${CIRC[i]} ${q[0]}`) }], (lv === 1 ? '除法：' : '有餘數的除法：') + num(qs, q => q[1]));
-  }
-  if (v === 'divWord') {
-    const TPL = [['顆糖果', '顆', '包'], ['枝鉛筆', '枝', '盒'], ['個橘子', '個', '袋'], ['張貼紙', '張', '份'], ['塊餅乾', '塊', '盤']];
-    const qs = ctx.drawN('divWord', TPL, 2).map(t => {
-      const d = r.int(lv === 1 ? 2 : 3, lv === 3 ? 9 : 6), q = lv === 3 ? r.int(11, 30) : r.int(3, 9), m = lv === 1 ? 0 : r.int(1, d - 1), n = d * q + m;
-      return [`有 ${n} ${t[0]}，每 ${d} ${t[1]}裝一${t[2]}，可以裝幾${t[2]}？${m ? `還剩下幾${t[1]}？` : ''}`, `${n} ÷ ${d} ＝ ${q}${m ? ` … ${m}` : ''}，${q} ${t[2]}${m ? `剩 ${m} ${t[1]}` : ''}`];
-    });
-    return T('除法應用題', '先讀題目，再把算式和答案寫下來。', [{ type: 'lines', items: qs.flatMap((q, i) => [{ t: `${i + 1}. ${q[0]}`, q: 1 }, '　　算式：＿＿＿＿＿＿＿＿＿＿　答：＿＿＿＿']) }], '除法應用題：' + qs.map((q, i) => `${CIRC[i]} ${q[1]}`).join('　'));
+  if (v === 'gcdlcm') return L1('最大公因數、最小公倍數', '可以用短除法，一步一步把兩個數的公因數除出來。', many(3, () => {
+    const g = r.int(2, lv === 1 ? 6 : 12), x = r.int(1, lv === 3 ? 9 : 5), y = r.int(2, lv === 3 ? 9 : 6); if (gcd(x, y) !== 1 || x === y) return null;
+    const a = g * x, b = g * y; if (a > 99 || b > 99) return null;
+    return [`${Math.min(a, b)} 和 ${Math.max(a, b)}`, `${g}，${g * x * y}`];
+  }), '　　最大公因數：＿＿＿＿　最小公倍數：＿＿＿＿');
+  if (v === 'pct') return G('百分率', '百分率就是「把全部當成 100 份，佔了其中幾份」。', many(S ? 4 : 6, i => {
+    const t = lv === 1 ? i % 2 : lv === 2 ? 1 + i % 2 : 2 + i % 2;
+    if (t === 0) { const n = r.int(1, 99); return [`${dstr(n)} ＝ ＿＿＿ %`, n + '%']; }
+    if (t === 1) { const d = r.pick([2, 4, 5, 10, 20, 25]), n = r.int(1, d - 1); if (gcd(n, d) !== 1) return null; return [[fTok(n, d), ' ＝ ＿＿＿ %'], n * 100 / d + '%']; }
+    if (t === 2) { const p = r.pick([10, 20, 25, 30, 40, 50, 60, 75]), n = r.pick([20, 40, 60, 80, 120, 200, 400]); return [`${n} 的 ${p}% ＝ ＿＿＿`, n * p / 100]; }
+    const off = r.pick([9, 8, 7, 6, 5]), n = r.pick([100, 150, 200, 250, 300, 450, 500, 800]); return [`${n} 元打 ${off} 折 ＝ ＿＿＿ 元`, n * off / 10];
+  }), { k: 0.92 });
+  if (v === 'ratio') return G('比與比值', '比值就是「前項 ÷ 後項」。前項和後項同時乘以或除以一樣的數，比值不變。', many(S ? 4 : 6, i => {
+    const t = lv === 1 ? i % 2 : lv === 2 ? 1 + i % 2 : i % 3, a = r.int(1, 9), b = r.int(2, 9), m = r.int(2, 6); if (gcd(a, b) !== 1 || a === b) return null;
+    if (t === 0) return [`${a * m}：${b * m} 的比值 ＝ ＿＿＿`, fStr(a, b)];
+    if (t === 1) return [`${a * m}：${b * m} ＝ ＿＿：＿＿（最簡）`, `${a}：${b}`];
+    return [`${a}：${b} ＝ ${a * m}：（　　）`, b * m];
+  }), { k: 0.86 });
+  if (v === 'speed') {
+    const who = ['小明', '小華', '阿哲', '小美'];
+    return L1('速度', '記住：距離 ＝ 速度 × 時間。先想想題目要找的是距離、速度還是時間。', many(2, i => {
+      const t = (lv === 3 ? 2 : 0) + (i + r.int(0, 1)) % 2, n = r.pick(who);
+      if (t === 0) { const h = r.int(2, 5), s = r.pick([4, 5, 12, 15, 60, 80]); return [`${n}${s > 20 ? '搭車' : s > 8 ? '騎腳踏車' : '走路'}，${h} 小時前進了 ${s * h} 公里，平均時速是幾公里？`, `${s * h} ÷ ${h} ＝ 時速 ${s} 公里`]; }
+      if (t === 1) { const h = r.int(2, 6), s = r.pick([40, 50, 60, 80, 90, 120]); return lv === 1 ? [`火車的時速是 ${s} 公里，開了 ${h} 小時，一共前進幾公里？`, `${s} × ${h} ＝ ${s * h} 公里`] : [`兩地相距 ${s * h} 公里，汽車的時速是 ${s} 公里，要開幾小時才會到？`, `${s * h} ÷ ${s} ＝ ${h} 小時`]; }
+      if (t === 2) { const m = r.pick([50, 60, 70, 80, 250]); return [`${n}每分鐘前進 ${m} 公尺，1 小時可以前進幾公尺？是幾公里？`, `${m} × 60 ＝ ${m * 60} 公尺 ＝ ${m * 60 / 1000} 公里`]; }
+      const s = r.pick([36, 54, 72, 90]); return [`汽車的時速是 ${s} 公里，等於每分鐘前進幾公尺？`, `${s * 1000} ÷ 60 ＝ 分速 ${s * 1000 / 60} 公尺`];
+    }));
   }
   return T('', '', [], '');
 }
 
 function genTask(dom, lv, r, ctx) {
   if (dom === 'math') {
-    const v = ctx.draw('v_math', ctx.mathV);
-    return genMath(v, lv, r, ctx, (title, guide, blocks, answer, extra = {}) => Object.assign({ dom, title, guide, blocks, answer, kind: v }, extra));
+    const u = ctx.draw('u_math', ctx.mathU), v = ctx.draw('v_' + u, MATH_UNITS[u].v);
+    const L = (MATH_UNITS[u].lvmap || [1, 2, 3])[lv - 1];
+    return genMath(v, L, r, ctx, (title, guide, blocks, answer, extra = {}) => Object.assign({ dom, title, guide, blocks, answer, kind: v }, extra));
   }
-  const v = ctx.draw('v_' + dom, VARIANTS[dom]);
+  const v = ctx.draw('v_' + dom, ctx.V[dom]);
   const S = ctx.small;
   const T = (title, guide, blocks, answer, extra = {}) => Object.assign({ dom, title, guide, blocks, answer, kind: v }, extra);
+
+  /* 學齡的執行功能題型（學生模式才會出現） */
+  if (v === 'coding') { // 處理速度：符號對照
+    const k = lv === 1 ? 4 : lv === 2 ? 5 : 6, syms = r.sample(SYMBOLS, k), cols = S ? 7 : 8, rows = lv === 1 ? 2 : 3;
+    const chars = [], ans = [];
+    for (let i = 0; i < rows; i++) { const row = Array.from({ length: cols }, () => r.pick(syms)); chars.push(...row, ...Array(cols).fill('')); ans.push(row.map(x => syms.indexOf(x) + 1).join('')); }
+    return T('符號密碼', '先看對照表，再在每個符號下面的空格寫上它的數字。看清楚再寫，寫對比寫快重要。', [{ type: 'chars', rows: 2, cols: k, chars: syms.concat(syms.map((_, i) => String(i + 1))) }, { type: 'chars', rows: rows * 2, cols, chars }], '符號密碼：' + ans.map((x, i) => `第 ${i + 1} 排 ${x}`).join('；'));
+  }
+  if (v === 'backward') { // 工作記憶：倒著寫
+    const n = lv + 2, qs = Array.from({ length: 3 }, () => Array.from({ length: n }, () => r.int(1, 9)));
+    return T('倒著寫', '請老師或家人唸一遍（也可以自己看一遍後用手遮住），再從最後一個數字倒著寫回來。', [{ type: 'lines', items: qs.flatMap((q, i) => [{ t: `${i + 1}. ${q.join('　')}`, q: 1 }, '　　倒著寫：＿＿＿＿＿＿＿＿＿＿']) }], '倒著寫：' + qs.map((q, i) => `${CIRC[i]} ${q.slice().reverse().join(' ')}`).join('　'));
+  }
+  if (v === 'trail') { // 認知彈性：數字和注音輪流
+    const ZH = ['ㄅ', 'ㄆ', 'ㄇ', 'ㄈ', 'ㄉ', 'ㄊ', 'ㄋ', 'ㄌ', 'ㄍ', 'ㄎ'], n = lv === 1 ? 6 : lv === 2 ? 8 : 10, dims = n === 6 ? [3, 4] : n === 8 ? [4, 4] : [4, 5];
+    const all = []; for (let i = 0; i < n; i++) all.push(String(i + 1), ZH[i]);
+    return T('輪流連連看', `數字和注音要輪流：1 → ㄅ → 2 → ㄆ → 3 → ㄇ ……一直連到 ${n} → ${ZH[n - 1]}。找到一個就圈起來，再用線連到下一個。`, [{ type: 'chars', rows: dims[0], cols: dims[1], chars: r.shuffle(all) }, { type: 'lines', items: ['今天花了 ＿＿＿ 分 ＿＿＿ 秒'] }], '', { noAnswer: true });
+  }
+  if (v === 'rule') { // 抑制控制：照相反的規則回答
+    const pairs = lv === 1 ? [['↑', '下'], ['↓', '上']] : [['↑', '下'], ['↓', '上'], ['←', '右'], ['→', '左']];
+    if (lv === 3) pairs.push(['★', '星']);
+    const cols = S ? 7 : 8, rows = lv === 3 ? 3 : 2, chars = [], ans = [];
+    for (let i = 0; i < rows; i++) { const row = Array.from({ length: cols }, () => r.pick(pairs)); chars.push(...row.map(x => x[0]), ...Array(cols).fill('')); ans.push(row.map(x => x[1]).join('')); }
+    const rule = lv === 1 ? '看到 ↑ 要寫「下」，看到 ↓ 要寫「上」' : '箭頭指哪邊，就寫相反的方向（上下左右）' + (lv === 3 ? '；看到 ★ 就寫「星」' : '');
+    return T('相反規則', `這一題要「反過來」：${rule}。在每個符號下面的空格寫上答案。`, [{ type: 'chars', rows: rows * 2, cols, chars }], '相反規則：' + ans.map((x, i) => `第 ${i + 1} 排 ${x}`).join('；'));
+  }
+  if (v === 'gridCopy') { // 視覺空間：方格仿畫
+    const n = lv + 2, cells = r.sample(Array.from({ length: n * n }, (_, i) => i), [4, 6, 9][lv - 1]);
+    return T('方格仿畫', '看左邊哪些格子塗了顏色，在右邊的空格子裡塗出一模一樣的圖案。可以先數一數是第幾排、第幾個。', [{ type: 'gcopy', n, cells }], '', { noAnswer: true });
+  }
 
   /* 注意力 */
   if (v === 'findChar') {
@@ -529,9 +833,9 @@ function genTask(dom, lv, r, ctx) {
     return T('剛剛有沒有出現', '先記住第一排的詞，然後用手遮住。第二排裡，剛剛出現過的詞就圈起來。', [{ type: 'chips', label: '先記住', items: shown }, { type: 'chips', label: '圈起來', items: r.shuffle(shown.concat(others)) }], `剛剛有沒有出現：${shown.join('、')}`, { memWords: shown });
   }
   if (v === 'story') {
-    const who = ctx.draw('names', NAMES), place = ctx.draw('places', PLACES);
-    const h = r.int(7, 10), item = ctx.draw('goods', GOODS), price = item[1];
-    let friend = ctx.draw('names', NAMES); if (friend === who) friend = ctx.draw('names', NAMES); const wk = r.pick(WEEK);
+    const who = ctx.draw('names', ctx.D.NAMES), place = ctx.draw('places', ctx.D.PLACES);
+    const h = r.int(7, 10), item = ctx.draw('goods', ctx.D.GOODS), price = item[1];
+    let friend = ctx.draw('names', ctx.D.NAMES); if (friend === who) friend = ctx.draw('names', ctx.D.NAMES); const wk = r.pick(WEEK);
     const facts = [`星期${wk}早上 ${h} 點，${who}去${place}`, `買了${goodsName(item)}，花了 ${price} 元`, `回家路上遇到了${friend}`];
     const qs = ['是誰出門？＿＿＿＿', '去了哪裡？＿＿＿＿', '幾點出門？＿＿＿ 點', '買了什麼？＿＿＿＿', '花了多少錢？＿＿＿ 元', '遇到了誰？＿＿＿＿', '那天是星期幾？＿＿'];
     const use = lv === 1 ? 2 : lv === 2 ? 3 : 3;
@@ -543,22 +847,22 @@ function genTask(dom, lv, r, ctx) {
   }
   if (v === 'pairs') {
     const k = lv === 1 ? 2 : lv === 2 ? 3 : 4;
-    const ns = ctx.drawN('names', NAMES, k), gs = ctx.drawN('goods', GOODS, k).map(g => g[0].replace(/一.+$/, ''));
+    const ns = ctx.drawN('names', ctx.D.NAMES, k), gs = ctx.drawN('goods', ctx.D.GOODS, k).map(g => g[0].replace(/一.+$/, ''));
     return T('誰買了什麼', '記住每個人買了什麼，用手遮住，再把答案寫在下面。', [{ type: 'chips', items: ns.map((n, i) => `${n}買${gs[i]}`) }, { type: 'lines', items: r.shuffle(gs.map(g => `${g}是 ＿＿＿＿ 買的`)) }], '誰買了什麼：' + ns.map((n, i) => `${n}－${gs[i]}`).join('、'));
   }
 
   /* 計算力 */
   if (v === 'shop') {
-    const items = lv === 1 ? ctx.drawN('goods10', GOODS10, 2) : ctx.drawN('goods', GOODS, 3);
+    const items = lv === 1 ? ctx.drawN('goods10', ctx.D.GOODS10, 2) : ctx.drawN('goods', ctx.D.GOODS, 3);
     const sum = items.reduce((s, g) => s + g[1], 0);
     const blocks = [{ type: 'table', head: ['要買的東西', '價錢'], rows: items.map(g => [g[0], g[1] + ' 元']) }];
     if (lv === 3) {
       const pay = sum < 500 ? 500 : 1000;
       blocks.push({ type: 'lines', items: ['一共要付 ＿＿＿＿ 元', `拿 ${pay} 元付錢，要找回 ＿＿＿＿ 元`] });
-      return T('買菜算錢', '幫忙算一算，買下面這些東西要花多少錢？', blocks, `買菜算錢：合計 ${sum} 元，找回 ${pay - sum} 元`);
+      return T(ctx.kid ? '買東西算錢' : '買菜算錢', '幫忙算一算，買下面這些東西要花多少錢？', blocks, `${ctx.kid ? '買東西算錢' : '買菜算錢'}：合計 ${sum} 元，找回 ${pay - sum} 元`);
     }
     blocks.push({ type: 'lines', items: ['一共要付 ＿＿＿＿ 元'] });
-    return T('買菜算錢', '幫忙算一算，買下面這些東西要花多少錢？', blocks, `買菜算錢：合計 ${sum} 元`);
+    return T(ctx.kid ? '買東西算錢' : '買菜算錢', '幫忙算一算，買下面這些東西要花多少錢？', blocks, `${ctx.kid ? '買東西算錢' : '買菜算錢'}：合計 ${sum} 元`);
   }
   if (v === 'serial') {
     const opts = lv === 1 ? [[r.pick([3, 5, 10, 12, 20]), 5], [r.pick([2, 4, 6, 10]), 2], [r.pick([10, 20, 30]), 10]] : lv === 2 ? [[r.pick([50, 60, 80, 45]), -4], [r.pick([40, 52, 66]), -3], [r.pick([5, 7, 9]), 6]] : [[100, -7], [r.pick([90, 85, 95]), -6], [r.pick([3, 4, 6]), 9]];
@@ -570,7 +874,14 @@ function genTask(dom, lv, r, ctx) {
     const pad = m => (m < 10 ? '0' : '') + m;
     const make = () => {
       const t = r.int(0, 3);
-      if (t === 0) { const h = r.int(7, 10), m = lv === 1 ? 0 : r.pick([10, 15, 20, 30]), d = lv === 1 ? 30 : r.pick([25, 35, 40, 45]); const tot = h * 60 + m + d; return [`早上 ${h} 點${m ? ' ' + m + ' 分' : ''}出門，走了 ${d} 分鐘到${r.pick(PLACES)}，到的時候是幾點幾分？`, `${Math.floor(tot / 60)}:${pad(tot % 60)}`]; }
+      if (ctx.kid) {
+        const hm = tot => `${Math.floor(tot / 60)}:${pad(tot % 60)}`;
+        if (t === 0) { const m = r.pick([10, 15, 20, 30]), d = lv === 1 ? 20 : r.pick([15, 25, 35]); return [`早上 7 點 ${m} 分從家裡出發，走了 ${d} 分鐘到學校，到學校的時候是幾點幾分？`, hm(420 + m + d)]; }
+        if (t === 1) { const h = r.int(8, 11), m = lv === 1 ? 0 : r.pick([10, 20, 30, 40]); return [`這一節課 ${h} 點${m ? ' ' + m + ' 分' : ''}開始，一節課 40 分鐘，幾點幾分下課？`, hm(h * 60 + m + 40)]; }
+        if (t === 2) { const h = r.int(4, 7), m = lv === 1 ? 0 : r.pick([0, 15, 30]), d = r.pick([30, 40, 45, 50]); return [`下午 ${h} 點${m ? ' ' + m + ' 分' : ''}開始寫功課，寫了 ${d} 分鐘，幾點幾分寫完？`, hm(h * 60 + m + d)]; }
+        const h = r.int(8, 9), h2 = r.int(4, 6); return [`圖書館早上 ${h} 點開門，下午 ${h2} 點關門，一天開幾個小時？`, `${h2 + 12 - h} 小時`];
+      }
+      if (t === 0) { const h = r.int(7, 10), m = lv === 1 ? 0 : r.pick([10, 15, 20, 30]), d = lv === 1 ? 30 : r.pick([25, 35, 40, 45]); const tot = h * 60 + m + d; return [`早上 ${h} 點${m ? ' ' + m + ' 分' : ''}出門，走了 ${d} 分鐘到${r.pick(ctx.D.PLACES)}，到的時候是幾點幾分？`, `${Math.floor(tot / 60)}:${pad(tot % 60)}`]; }
       if (t === 1) { const h = r.int(7, 9), h2 = r.int(5, 9); return [`${r.pick(['超市', '圖書館', '郵局', '活動中心'])}早上 ${h} 點開門，晚上 ${h2} 點關門，一天開幾個小時？`, `${h2 + 12 - h} 小時`]; }
       if (t === 2) { const h = r.int(4, 6), m = r.pick([0, 15, 30, 40]), d = r.pick([30, 40, 45]); const tot = h * 60 + m + d; return [`電鍋煮飯要 ${d} 分鐘，下午 ${h} 點${m ? ' ' + m + ' 分' : ''}按下開關，幾點幾分煮好？`, `${Math.floor(tot / 60)}:${pad(tot % 60)}`]; }
       const h = r.int(1, 4), d = r.pick([10, 15, 20, 30]); const tot = h * 60 - d; return [`下午 ${h} 點要看醫生，想提早 ${d} 分鐘到，要幾點幾分到？`, `${Math.floor(tot / 60)}:${pad(tot % 60)}`];
@@ -594,7 +905,7 @@ function genTask(dom, lv, r, ctx) {
     return T('算式填空', '括號裡該填哪個數字？想一想再寫進去。', [{ type: 'grid2', items: qs.map(q => q[0]) }], '算式填空：' + qs.map(q => q[1]).join('、'));
   }
   if (v === 'compare') {
-    const it = ctx.draw('goods', GOODS)[0].replace(/一.+$/, '');
+    const it = ctx.draw('goods', ctx.D.GOODS)[0].replace(/一.+$/, '');
     const unit = lv === 1 ? r.pick([10, 20]) : r.pick([12, 15, 25]);
     const n = lv === 1 ? 2 : 3, a = unit * n - (lv === 1 ? 5 : r.pick([3, 6, 9])), b = unit;
     const cheaper = a / n < b ? 'A 店' : 'B 店';
@@ -629,7 +940,7 @@ function genTask(dom, lv, r, ctx) {
     return T('節日與季節', '想一想這些節日的季節和應景食物，把答案圈起來。', [{ type: 'choices', items }], '節日與季節：' + ans.join('、'));
   }
   if (v === 'life') {
-    const qs = ctx.drawN('life', LIFE_Q, lv === 1 ? 3 : 4);
+    const qs = ctx.drawN('life', ctx.D.LIFE_Q, lv === 1 ? 3 : 4);
     return T('我的生活', '想一想自己的生活，把答案寫下來。想不起來可以問問家人。', [{ type: 'lines', items: qs.flatMap(q => [{ t: q, q: 1 }, '　＿＿＿＿＿＿＿＿＿＿']) }], '', { noAnswer: true });
   }
   if (v === 'clock') {
@@ -717,7 +1028,7 @@ function genTask(dom, lv, r, ctx) {
     return T('圖形規律', '看看圖形是怎麼排的，把最後兩格畫出來。', [{ type: 'seq', rows }], '圖形規律：' + ans.join('；'));
   }
   if (v === 'steps') {
-    const [name, steps] = ctx.draw('steps', STEPS);
+    const [name, steps] = ctx.draw('steps', ctx.D.STEPS);
     const idx = lv === 1 ? [0, 2, 4] : lv === 2 ? [0, 1, 3, 4] : [0, 1, 2, 3, 4];
     const chosen = idx.map(i => steps[i]);
     let sh = r.shuffle(chosen), guard = 0;
@@ -741,7 +1052,7 @@ function genTask(dom, lv, r, ctx) {
     return T('配對看看', `把左邊和右邊配對（${name}），在括號裡寫上甲、乙、丙……`, [{ type: 'match', left: ps.map(p => p[0]), right: right.map((x, i) => `${tags[i]}　${x}`) }], '配對看看：' + ps.map(p => `${p[0]}－${tags[right.indexOf(p[1])]}`).join('、'));
   }
   if (v === 'pack') {
-    const [name, yes, no] = ctx.draw('pack', PACK);
+    const [name, yes, no] = ctx.draw('pack', ctx.D.PACK);
     const y = r.sample(yes, lv === 1 ? 3 : 4), n = r.sample(no, lv === 1 ? 2 : lv === 2 ? 3 : 4);
     return T('出門前想一想', `準備「${name}」，下面哪些東西用得到？把它們圈起來。`, [{ type: 'chips', items: r.shuffle(y.concat(n)) }, { type: 'lines', items: ['還想多帶什麼？＿＿＿＿＿＿＿＿'] }], `出門前想一想（${name}）：${y.join('、')}`);
   }
@@ -760,8 +1071,12 @@ function buildBook(opt) {
   const doms = DOMAIN_ORDER.filter(d => opt.domains.includes(d));
   const k = doms.length === 1 && doms[0] === 'math' ? opt.perDay : Math.min(opt.perDay, doms.length);
   const ctx = Object.assign({ lastMem: null, small: opt.format !== 'A4' }, makeDecks(r));
-  const mu = MATH_ORDER.filter(u => (opt.mathUnits || ['dec']).includes(u));
-  ctx.mathV = (mu.length ? mu : ['dec']).flatMap(u => MATH_UNITS[u].v);
+  ctx.kid = opt.audience === 'kid';
+  ctx.D = ctx.kid ? KID_DATA : { NAMES, PLACES, GOODS, GOODS10, LIFE_Q, STEPS, PACK };
+  ctx.V = Object.assign({}, VARIANTS);
+  if (ctx.kid) Object.keys(KID_VARIANTS).forEach(k2 => { ctx.V[k2] = VARIANTS[k2].concat(KID_VARIANTS[k2]); });
+  const mu = Object.keys(MATH_UNITS).filter(u => (opt.mathUnits || ['dec']).includes(u));
+  ctx.mathU = mu.length ? mu : ['dec'];
   const days = [];
   let rot = r.int(0, doms.length - 1);
   for (let d = 0; d < opt.days; d++) {
@@ -966,20 +1281,23 @@ function layBlock(Lr, b, x, y, w, G, f) {
   }
   if (b.type === 'vert') {
     const per = b.cols || 3, cw = w / per;
-    const parts = s => { const [i, d = ''] = String(s).split('.'); return [i, d]; };
-    let mi = 1, md = 0;
-    b.items.forEach(it => [it.a, it.b].forEach(s => { const [i, d] = parts(s); mi = Math.max(mi, i.length); md = Math.max(md, d.length); }));
+    const parts = s2 => { const [i, d = ''] = String(s2).split('.'); return [i, d]; };
+    let mi = 1, md = 0, ml = 1;
+    b.items.forEach(it => [it.a, it.b].forEach(s2 => { const [i, d] = parts(s2); mi = Math.max(mi, i.length); md = Math.max(md, d.length); ml = Math.max(ml, i.length + d.length); }));
     mi += 1; // 答案可能多一位
-    const pw = md ? 0.42 : 0;
-    const c = Math.min(bp * K * 1.25 * Math.max(sf, 0.82), (cw - 9) / (1.2 + mi + pw + md));
-    const rh = c * 1.4, tw = c * (1.2 + mi + pw + md), ih = rh * 3.95 + 3, pt = c * 0.86 / K;
-    const put = (s, x0, yy) => {
-      const [i, d] = parts(s), xi = x0 + c * 1.2;
-      [...i].forEach((ch, k) => Lr.T(xi + (mi - i.length + k) * c, yy, c, ch, pt, { h: rh, al: 'center', va: 'middle', b: true }));
-      if (d) {
-        Lr.T(xi + mi * c - c * 0.29, yy, c, '.', pt, { h: rh, al: 'center', va: 'middle', b: true });
-        [...d].forEach((ch, k) => Lr.T(xi + (mi + pw + k) * c, yy, c, ch, pt, { h: rh, al: 'center', va: 'middle', b: true }));
+    const pw = md ? 0.42 : 0, nd = b.ra ? ml + (b.space ? 2 : 1) : mi + md;
+    const c = Math.min(bp * K * 1.25 * Math.max(sf, 0.82), (cw - 9) / (1.2 + nd + pw));
+    const rh = c * 1.4, tw = c * (1.2 + nd + pw), ih = rh * (2.25 + (b.space || 1.7)) + 3, pt = c * 0.86 / K;
+    const ch1 = (ch, xx, yy) => Lr.T(xx, yy, c, ch, pt, { h: rh, al: 'center', va: 'middle', b: true });
+    const put = (s2, x0, yy) => {
+      if (b.ra) { // 乘法：靠右對齊
+        let xr = x0 + tw;
+        [...String(s2)].reverse().forEach(ch => { if (ch === '.') { xr -= pw * c; ch1('.', xr + pw * c / 2 - c / 2, yy); } else { xr -= c; ch1(ch, xr, yy); } });
+        return;
       }
+      const [i, d] = parts(s2), xi = x0 + c * 1.2;
+      [...i].forEach((ch, k) => ch1(ch, xi + (mi - i.length + k) * c, yy));
+      if (d) { ch1('.', xi + mi * c - c * 0.29, yy); [...d].forEach((ch, k) => ch1(ch, xi + (mi + pw + k) * c, yy)); }
     };
     b.items.forEach((it, n) => {
       const cx = x + (n % per) * cw, cy = y + Math.floor(n / per) * ih, x0 = cx + (cw - tw) / 2 + 2.5;
@@ -990,6 +1308,32 @@ function layBlock(Lr, b, x, y, w, G, f) {
       Lr.L(x0 - 0.5, cy + rh * 2.25, x0 + tw + 0.5, cy + rh * 2.25, { c: C.ink, lw: 0.55 });
     });
     return Math.ceil(b.items.length / per) * ih;
+  }
+  if (b.type === 'expr') { // 含分數的算式：分子、分數線、分母上下排
+    const pt = bp * 1.1 * (b.k || 1), u = pt * K, rh = Math.max(lh * 2.2, bp * K * 3.6 * sf), cw = w / 2, fp = pt * 0.9, fu = fp * K;
+    b.items.forEach((toks, i) => {
+      let cx = x + (i % 2) * cw; const cy = y + Math.floor(i / 2) * rh, mid = cy + rh / 2;
+      toks.forEach(t => {
+        if (typeof t === 'string') { const tw = units(t) * u + 0.5; Lr.T(cx, cy, tw + 1, t, pt, { h: rh, va: 'middle', b: true }); cx += tw; return; }
+        if (t.w) { const tw = units(t.w) * u + 0.8; Lr.T(cx, cy, tw + 1, t.w, pt, { h: rh, va: 'middle', b: true }); cx += tw; }
+        const fw = Math.max(units(t.n), units(t.d)) * fu + 2.2;
+        Lr.T(cx, mid - fu * 1.4, fw, t.n, fp, { h: fu * 1.35, al: 'center', va: 'middle', b: true });
+        Lr.L(cx, mid, cx + fw, mid, { c: C.ink, lw: 0.5 });
+        Lr.T(cx, mid + fu * 0.08, fw, t.d, fp, { h: fu * 1.35, al: 'center', va: 'middle', b: true });
+        cx += fw + 0.8;
+      });
+    });
+    return Math.ceil(b.items.length / 2) * rh + 1;
+  }
+  if (b.type === 'gcopy') { // 方格仿畫：左邊有圖案，右邊空白
+    const s2 = Math.min(bp * K * 2.3 * Math.max(sf, 0.8), (w - 14) / (2 * b.n)), gw = s2 * b.n, gap = w - 2 * gw;
+    [x + gap * 0.22, x + gw + gap * 0.78].forEach((gx, k) => {
+      if (!k) b.cells.forEach(ci => Lr.R(gx + (ci % b.n) * s2, y + Math.floor(ci / b.n) * s2, s2, s2, { fill: '8FB8E8' }));
+      for (let i = 1; i < b.n; i++) { Lr.L(gx + i * s2, y, gx + i * s2, y + gw, { c: '9E968A', lw: 0.35 }); Lr.L(gx, y + i * s2, gx + gw, y + i * s2, { c: '9E968A', lw: 0.35 }); }
+      Lr.R(gx, y, gw, gw, { line: C.ink, lw: 0.6 });
+    });
+    Lr.T(x + gw + gap * 0.22, y, gap * 0.56, '→', bp * 1.4, { h: gw, al: 'center', va: 'middle', c: C.mute });
+    return gw + 3;
   }
   return 0;
 }
@@ -1325,7 +1669,7 @@ function exportDocx(book, D) {
       const per = b.cols || 3, cwd = tw(W / per), out = [];
       const parts = s => { const [i, d = ''] = String(s).split('.'); return [i, d]; };
       let md = 0; b.items.forEach(it => [it.a, it.b].forEach(s => { md = Math.max(md, parts(s)[1].length); }));
-      const padR = s => { const [i, d] = parts(s); return i + (d ? '.' : (md ? ' ' : '')) + d + ' '.repeat(md - d.length); };
+      const padR = s => { if (b.ra) return String(s); const [i, d] = parts(s); return i + (d ? '.' : (md ? ' ' : '')) + d + ' '.repeat(md - d.length); };
       for (let i = 0; i < b.items.length; i += per) {
         const cells = b.items.slice(i, i + per).map((it, k) => new D.TableCell({ width: { size: cwd, type: D.WidthType.DXA }, borders: { top: noB, bottom: noB, left: noB, right: noB }, margins: { right: tw(8) }, children: [P(CIRC[i + k] || '', bp * 0.8, { c: C.mute, after: 0, line: 260 }), P(padR(it.a), bp * 1.25, { al: 'right', b: true, after: 0, line: 380 }), P(it.op + '　' + padR(it.b), bp * 1.25, { al: 'right', b: true, after: 0, line: 380 }), P('＿＿＿＿＿＿', bp, { al: 'right', after: 0, line: 200, c: C.ink }), P('', bp * 1.6, { after: 120, line: 520 })] }));
         while (cells.length < per) cells.push(new D.TableCell({ width: { size: cwd, type: D.WidthType.DXA }, borders: { top: noB, bottom: noB, left: noB, right: noB }, children: [P('', 6, { after: 0 })] }));
@@ -1333,6 +1677,11 @@ function exportDocx(book, D) {
       }
       out.push(P('', 6, { after: 60 }));
       return out;
+    }
+    if (b.type === 'expr') { const out = [], str = t => t.map(tokStr).join(''); for (let i = 0; i < b.items.length; i += 2) out.push(P(str(b.items[i]) + (b.items[i + 1] ? '　　　　' + str(b.items[i + 1]) : ''), bp * 1.1, { b: true, line: 480 })); return out; }
+    if (b.type === 'gcopy') {
+      const mk = fill => new D.Table({ rows: Array.from({ length: b.n }, (_, r2) => new D.TableRow({ height: { value: tw(9), rule: D.HeightRule.EXACT }, children: Array.from({ length: b.n }, (_, c2) => cell(' ', bp, { w: tw(9), fill: fill && b.cells.includes(r2 * b.n + c2) ? '8FB8E8' : null })) })), columnWidths: Array(b.n).fill(tw(9)), width: { size: tw(9) * b.n, type: D.WidthType.DXA }, layout: D.TableLayoutType.FIXED });
+      return [mk(true), P('照樣子塗在下面的格子裡：', bp, { before: 120 }), mk(false), P('', 6, { after: 60 })];
     }
     if (b.type === 'grid2') { const out = []; for (let i = 0; i < b.items.length; i += 2) out.push(P(b.items[i] + (b.items[i + 1] ? '　　　　' + b.items[i + 1] : ''), bp * 1.1, { b: true, line: 480 })); return out; }
     return [];
@@ -1384,13 +1733,13 @@ function imposition(n) {
 /* ===== 介面 ===== */
 const DOM_DESC = { att: '找字、找數字、找圖形', mem: '看詞、短文、誰買了什麼', cal: '買菜、時間、湊錢、算式', ori: '日期、星期、節日、時鐘', lan: '補字、成語、相反詞、接龍', exe: '規律、排序、配對、分類', math: '國小數學：小數加減、整數加減、乘法、除法（點這裡打開，再選單元）' };
 const PAGE_OPTS = [['cover', '封面'], ['guide', '使用說明'], ['toc', '目錄'], ['record', '完成紀錄表'], ['review', '每週回顧'], ['recall', '隔天回想昨天的詞'], ['answers', '答案頁'], ['cert', '完成證書']];
-const state = { days: 14, perDay: 2, level: 'grow', format: 'A5', fontScale: 1, view: 'spread', audience: 'elder', mathUnits: ['dec'], domains: ['att', 'mem', 'cal', 'ori', 'lan', 'exe'], include: { cover: 1, guide: 1, toc: 1, record: 1, review: 1, answers: 1, cert: 1 }, recall: true, seed: (Date.now() % 1e9) | 0 };
+const state = { days: 14, perDay: 2, level: 'grow', format: 'A5', fontScale: 1, view: 'spread', audience: 'elder', grade: 4, mathUnits: ['dec'], domains: ['att', 'mem', 'cal', 'ori', 'lan', 'exe'], include: { cover: 1, guide: 1, toc: 1, record: 1, review: 1, answers: 1, cert: 1 }, recall: true, seed: (Date.now() % 1e9) | 0 };
 let book = null;
 const $ = id => document.getElementById(id);
 const PX = 96 / 25.4;
 
 function opts() {
-  return { seed: state.seed, title: $('title').value.trim() || '我的動腦手冊', subtitle: $('subtitle').value.trim(), org: $('org').value.trim(), days: state.days, perDay: state.perDay, audience: state.audience, mathUnits: state.mathUnits, domains: state.domains, level: state.level, format: state.format, fontScale: state.fontScale, recall: state.recall, include: state.include };
+  return { seed: state.seed, title: $('title').value.trim() || '我的動腦手冊', subtitle: $('subtitle').value.trim(), org: $('org').value.trim(), days: state.days, perDay: state.perDay, audience: state.audience, grade: state.grade, mathUnits: state.mathUnits, domains: state.domains, level: state.level, format: state.format, fontScale: state.fontScale, recall: state.recall, include: state.include };
 }
 
 function renderPage(items, G) {
@@ -1488,8 +1837,13 @@ document.querySelectorAll('.seg[data-k]').forEach(seg => {
   seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const k = seg.dataset.k, v = b.dataset.v;
-    state[k] = ['days', 'perDay', 'fontScale'].includes(k) ? +v : v;
-    if (k === 'audience' && v === 'kid' && !state.domains.includes('math')) { state.domains = DOMAIN_ORDER.filter(x => x === 'math' || state.domains.includes(x)); syncDoms(); toast('已加入「數學單元」，不需要的能力可以點掉'); }
+    state[k] = ['days', 'perDay', 'fontScale', 'grade'].includes(k) ? +v : v;
+    if (k === 'audience') {
+      state.mathUnits = v === 'kid' ? unitsOf(state.grade) : ['dec'];
+      if (v === 'kid' && !state.domains.includes('math')) { state.domains = DOMAIN_ORDER.filter(x => x === 'math' || state.domains.includes(x)); toast('已加入「數學單元」，可以選年級和單元'); }
+      syncDoms();
+    }
+    if (k === 'grade') { state.mathUnits = unitsOf(state.grade); syncDoms(); }
     syncSeg(); k === 'view' ? drawPreview() : later();
   });
 });
@@ -1508,23 +1862,27 @@ DOMAIN_ORDER.forEach(k => {
   });
   domBox.appendChild(b);
 });
+const DOM_DESC_KID = { att: '找字、找數字、符號密碼', mem: '看詞、短文、倒著寫', cal: '買東西、時間、湊錢、算式', ori: '日期、星期、節日、時鐘', lan: '補字、成語、相反詞、接龍', exe: '規律、輪流連線、相反規則、方格仿畫', math: '依年級選單元，對應國小數學課綱（點這裡打開）' };
 function syncDoms() {
-  domBox.querySelectorAll('.dom').forEach(b => b.setAttribute('aria-pressed', String(state.domains.includes(b.dataset.k))));
-  $('unitBox').classList.toggle('hide', !state.domains.includes('math'));
-  $('units').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(state.mathUnits.includes(b.dataset.u))));
-  const only = state.domains.length === 1 && state.domains[0] === 'math';
-  $('unitHint').textContent = only ? '現在整本都是數學題。「難度」入門＝不進位、中等＝要進退位、挑戰＝位數更多（小數到百分位）。' : '想整本都練數學，把上面其他能力點掉就可以。';
-}
-MATH_ORDER.forEach(u => {
-  const b = document.createElement('button'); b.type = 'button'; b.dataset.u = u; b.textContent = MATH_UNITS[u].name;
-  b.addEventListener('click', () => {
-    const on = state.mathUnits.includes(u);
-    if (on && state.mathUnits.length === 1) { toast('至少要留一個單元'); return; }
-    state.mathUnits = on ? state.mathUnits.filter(x => x !== u) : MATH_ORDER.filter(x => x === u || state.mathUnits.includes(x));
-    syncDoms(); later();
+  const kid = state.audience === 'kid', mathOn = state.domains.includes('math');
+  domBox.querySelectorAll('.dom').forEach(b => { b.setAttribute('aria-pressed', String(state.domains.includes(b.dataset.k))); b.querySelector('small').textContent = (kid ? DOM_DESC_KID : DOM_DESC)[b.dataset.k]; });
+  $('unitBox').classList.toggle('hide', !mathOn);
+  $('gradeRow').classList.toggle('hide', !kid);
+  const box = $('units'); box.innerHTML = '';
+  unitsOf(kid ? state.grade : 0).forEach(u => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = MATH_UNITS[u].name;
+    b.setAttribute('aria-pressed', String(state.mathUnits.includes(u)));
+    b.addEventListener('click', () => {
+      const on = state.mathUnits.includes(u);
+      if (on && state.mathUnits.length === 1) { toast('至少要留一個單元'); return; }
+      state.mathUnits = on ? state.mathUnits.filter(x => x !== u) : state.mathUnits.concat(u);
+      syncDoms(); later();
+    });
+    box.appendChild(b);
   });
-  $('units').appendChild(b);
-});
+  const only = state.domains.length === 1 && mathOn;
+  $('unitHint').textContent = (kid ? '單元依 108 課綱各年級「數與量」的主題安排，點一下可以開或關。程度還沒到的孩子，可以先選低一個年級。' : '「難度」入門＝不進位、中等＝要進退位、挑戰＝位數更多。') + (only ? '現在整本都是數學題。' : '想整本都練數學，把上面其他能力點掉就可以。');
+}
 syncDoms();
 const ck = $('checks');
 PAGE_OPTS.forEach(([k, label]) => {
