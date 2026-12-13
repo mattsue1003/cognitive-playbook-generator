@@ -48,6 +48,42 @@ button,input{font:inherit;color:inherit}
 .kgrp h4 span button{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 4px}
 .kgrp .seg button{font-size:14px;padding:6px 12px}
 .kgrp .gr{margin-bottom:8px}
+.kcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kcard{position:relative}
+.kpick{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;overflow:hidden;text-align:left;transition:transform .15s ease,border-color .15s ease}
+.kpick:hover{transform:translateY(-2px)}
+.kpick .kname{flex:1;display:flex;align-items:center;gap:6px;min-height:38px;padding:6px 36px 6px 8px;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink)}
+.kpick .kname i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11px;color:transparent}
+.kpick[aria-pressed=true]{border-color:var(--kc)}
+.kpick[aria-pressed=true] .kname{background:var(--kc);color:#fff}
+.kpick[aria-pressed=true] .kname i{background:#fff;border-color:#fff;color:var(--kc)}
+.kpick[aria-pressed=false] .kthumb{opacity:.72}
+.kthumb{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;border-bottom:1.5px solid var(--line)}
+.kthumb .page{position:absolute;left:0;top:0;pointer-events:none}
+.kzoom{position:absolute;right:5px;bottom:5px;width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:50%;background:#fff;color:#2E2B36;padding:0;cursor:pointer}
+.kzoom svg{width:15px;height:15px}
+.kzoom:hover{border-color:#2E2B36}
+.dom{flex-wrap:wrap}
+.dom>span:nth-child(2){flex:1;min-width:0}
+.dsee{flex:0 0 100%;text-align:center;border:1.5px solid currentColor;border-radius:999px;padding:2px 8px;font-size:12.5px;font-weight:700;background:var(--bg);white-space:nowrap}
+.dsee:hover{background:currentColor}
+.dsee:hover span{color:#fff}
+.pvpop{position:fixed;z-index:60;width:380px;max-height:80vh;overflow:hidden;background:#fff;color:#2E2B36;border:2px solid var(--kc,#2E2B36);border-radius:18px;box-shadow:0 18px 40px rgba(30,30,50,.28);pointer-events:none}
+.pvpop h5,.pvitem h5{margin:0;padding:8px 12px;font-size:15px;color:#fff;background:var(--kc,#2E2B36);display:flex;align-items:center;gap:8px}
+.pvpop h5 small,.pvitem h5 small{font-weight:400;opacity:.9;font-size:12.5px;margin-left:auto}
+.pvbox{position:relative;overflow:hidden;background:#fff}
+.pvbox .page{position:absolute;left:0;top:0}
+dialog.pvdlg{border:0;padding:0;border-radius:22px;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:var(--panel);color:var(--ink);box-shadow:0 24px 60px rgba(20,20,40,.4)}
+dialog.pvdlg::backdrop{background:rgba(20,20,35,.55)}
+.pvhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:1.5px solid var(--line)}
+.pvhead b{font-size:18px;font-family:var(--title)}
+.pvhead span{color:var(--mute);font-size:13.5px}
+.pvhead button{margin-left:auto;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700}
+.pvbody{padding:14px 16px 18px;display:grid;gap:14px}
+.pvitem{border:2px solid var(--kc);border-radius:16px;overflow:hidden;background:#fff}
+.pvitem .pvact{display:flex;justify-content:flex-end;padding:8px 10px;background:#fff;border-top:1.5px solid #EEE9E0}
+.pvitem .pvact button{border:2px solid var(--kc);background:#fff;color:var(--kc);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer}
+.pvitem .pvact button[aria-pressed=true]{background:var(--kc);color:#fff}
 .units .seg button[aria-pressed=true]{background:#D4588F;border-color:#D4588F;color:#fff}
 .dom.wide{grid-column:1 / -1}
 .newtag{display:inline-block;font-size:11.5px;font-weight:700;background:#D4588F;color:#fff;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
@@ -221,6 +257,7 @@ button,input{font:inherit;color:inherit}
 </main>
 <div class="offscreen" id="off" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
+<dialog class="pvdlg" id="pvdlg" aria-labelledby="pvTitle"><div class="pvhead"><b id="pvTitle"></b><span id="pvSub"></span><button type="button" id="pvClose">關閉</button></div><div class="pvbody" id="pvBody"></div></dialog>
 <script>
 /* ===== 認知手冊生成器 核心：出題、頁面、版面 ===== */
 const K = 0.3528; // pt -> mm
@@ -1897,7 +1934,9 @@ const domBox = $('doms');
 DOMAIN_ORDER.forEach(k => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'dom'; b.style.color = '#' + DOMAINS[k].color;
   b.dataset.k = k; if (k === 'math') b.classList.add('wide');
-  b.innerHTML = `<span class="sw"></span><span><b>${DOMAINS[k].name}</b>${k === 'math' ? '<span class="newtag">新</span>' : ''}<small>${DOM_DESC[k]}</small></span>`;
+  b.innerHTML = `<span class="sw"></span><span><b>${DOMAINS[k].name}</b>${k === 'math' ? '<span class="newtag">新</span>' : ''}<small>${DOM_DESC[k]}</small></span><span class="dsee" role="button" tabindex="0" aria-label="看${DOMAINS[k].name}有哪些題型"><span>看題型</span></span>`;
+  const see = b.querySelector('.dsee'), openSee = e => { e.stopPropagation(); e.preventDefault(); openGallery(k); };
+  see.addEventListener('click', openSee); see.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openSee(e); });
   b.setAttribute('aria-pressed', String(state.domains.includes(k)));
   b.addEventListener('click', () => {
     const on = state.domains.includes(k);
@@ -1948,6 +1987,74 @@ function kindGroups() {
   kindCache = { key, groups };
   return groups;
 }
+/* ---------- 題型預覽：每個教案先排一題範例，縮圖和大圖共用 ---------- */
+function pvOf(x) {
+  if (x.pv) return x.pv;
+  const o = { audience: state.audience, format: 'A5', mathUnits: state.mathUnits }, G = geom({ format: 'A5' }), w = G.W - 2 * G.M, pad = 4;
+  try {
+    const t = genTask(x.dom, 2, rngOf(11), mkCtx(o, rngOf(11)), x);
+    const mk = (withGuide, w) => { const Lr = Lay(G); let y = pad; if (withGuide) y += Lr.T(pad, y, w, t.guide, G.body) + 2.5; t.blocks.forEach(b => { y += layBlock(Lr, b, pad, y, w, G, 1) + 1.5; }); const over = Lr.items.some(it => it.t !== 'line' && it.x + it.w > w + pad + 1.5); return { items: Lr.items, W: w + pad * 2, H: y + pad - 1.5, over }; };
+    // 縮圖用比較窄的版面排，字才夠大；窄版排不下的題型就用原本的寬度
+    let th = null, best = 0;
+    [58, 66, 74, 86, 100, w].forEach(tw => { const c = mk(false, tw); if (c.over && tw !== w) return; const sc = Math.min(1 / c.W, 0.75 / c.H); if (sc > best) { best = sc; th = c; } });
+    x.pv = { full: mk(true, w), thumb: th, guide: t.guide };
+  } catch (e) { x.pv = { full: { items: [], W: 60, H: 20 }, thumb: { items: [], W: 60, H: 20 }, guide: '' }; }
+  return x.pv;
+}
+const MM = 96 / 25.4;
+// 把範例題整題縮放到盒子裡（不裁切）；maxH 沒給就照寬度決定高度
+function fitPv(box, lay, boxW, boxH) {
+  const pw = lay.W * MM, ph = lay.H * MM, sc = boxH ? Math.min(boxW / pw, boxH / ph) : boxW / pw;
+  let pg = box.querySelector('.page'); if (!pg) { pg = renderPage(lay.items, lay); box.appendChild(pg); }
+  pg.style.transform = `scale(${sc})`; pg.style.left = Math.max(0, (boxW - pw * sc) / 2) + 'px'; pg.style.top = boxH ? Math.max(0, (boxH - ph * sc) / 2) + 'px' : '0';
+  if (!boxH) box.style.height = Math.ceil(ph * sc) + 'px';
+}
+function fitThumbs() { document.querySelectorAll('#kindBox .kthumb').forEach(t => { const w = t.clientWidth, h = t.clientHeight; if (w && t._lay) fitPv(t, t._lay, w - 8, h - 8), (t.firstChild.style.left = parseFloat(t.firstChild.style.left) + 4 + 'px'), (t.firstChild.style.top = parseFloat(t.firstChild.style.top) + 4 + 'px'); }); }
+function pvItem(x, width, withAct) {
+  const col = '#' + DOMAINS[x.dom].color, pv = pvOf(x), d = document.createElement('div'); d.className = 'pvitem'; d.style.setProperty('--kc', col);
+  const h = document.createElement('h5'); h.textContent = x.name; const sm = document.createElement('small'); sm.textContent = DOMAINS[x.dom].name + '・範例題'; h.appendChild(sm); d.appendChild(h);
+  const bx = document.createElement('div'); bx.className = 'pvbox'; d.appendChild(bx); fitPv(bx, pv.full, width);
+  if (withAct) {
+    const a = document.createElement('div'); a.className = 'pvact'; const b = document.createElement('button'); b.type = 'button';
+    const sync = () => { const on = state.kinds.includes(x.id); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '已選這個教案（點一下取消）' : '選這個教案'; };
+    b.addEventListener('click', () => {
+      const on = state.kinds.includes(x.id);
+      if (on && state.kinds.length === 1) { toast('至少要留一個教案'); return; }
+      state.kinds = on ? state.kinds.filter(id => id !== x.id) : state.kinds.concat(x.id);
+      sync(); syncKinds(); later();
+    });
+    sync(); a.appendChild(b); d.appendChild(a);
+  }
+  return d;
+}
+function openPv(title, sub, list, withAct) {
+  const dlg = $('pvdlg'), body = $('pvBody'); $('pvTitle').textContent = title; $('pvSub').textContent = sub; body.innerHTML = '';
+  if (!dlg.open) dlg.showModal();
+  const w = body.clientWidth - 32 - 4;
+  list.forEach(x => body.appendChild(pvItem(x, w, withAct)));
+  dlg.scrollTop = 0;
+}
+function openGallery(dom) {
+  let items = kindGroups().find(g => g.dom === dom).items;
+  if (dom === 'math') { const on = items.filter(x => state.mathUnits.includes(x.u)); if (on.length) items = on; }
+  openPv(DOMAINS[dom].name, `會出現這 ${items.length} 種題型，下面各放一題範例`, items, false);
+}
+$('pvClose').addEventListener('click', () => $('pvdlg').close());
+$('pvdlg').addEventListener('click', e => { if (e.target === $('pvdlg')) $('pvdlg').close(); });
+// 滑鼠移到教案卡片上，旁邊直接浮出整題
+let pop = null;
+function hidePop() { if (pop) { pop.remove(); pop = null; } }
+function showPop(card, x) {
+  hidePop(); if (!matchMedia('(hover:hover) and (min-width:981px)').matches) return;
+  const col = '#' + DOMAINS[x.dom].color, pv = pvOf(x); pop = document.createElement('div'); pop.className = 'pvpop'; pop.style.setProperty('--kc', col);
+  const h = document.createElement('h5'); h.textContent = x.name; const sm = document.createElement('small'); sm.textContent = '範例題'; h.appendChild(sm); pop.appendChild(h);
+  const bx = document.createElement('div'); bx.className = 'pvbox'; pop.appendChild(bx); document.body.appendChild(pop);
+  const maxH = innerHeight * 0.8 - 44, W = 376; let w = W; if (pv.full.H * MM * (W / (pv.full.W * MM)) > maxH) w = maxH / (pv.full.H * MM) * (pv.full.W * MM);
+  pop.style.width = Math.round(w + 4) + 'px'; fitPv(bx, pv.full, w);
+  const r = card.getBoundingClientRect(), pr = document.querySelector('.panel').getBoundingClientRect(), ph = pop.offsetHeight;
+  pop.style.left = Math.min(innerWidth - pop.offsetWidth - 12, pr.right + 14) + 'px';
+  pop.style.top = Math.max(12, Math.min(innerHeight - ph - 12, r.top + r.height / 2 - ph / 2)) + 'px';
+}
 function kindObjs() { const all = kindGroups().flatMap(g => g.items); return all.filter(x => state.kinds.includes(x.id)); }
 function syncKinds() {
   const task = state.pick === 'task', box = $('kindBox');
@@ -1958,7 +2065,7 @@ function syncKinds() {
   if (!state.kinds.length) state.kinds = groups.filter(g => g.dom !== 'math').map(g => g.items[0].id);
   box.innerHTML = '';
   const hint = document.createElement('p'); hint.className = 'hint'; hint.style.margin = '0 0 2px';
-  hint.textContent = `已選 ${state.kinds.length} 個教案。點到的才會出現，會輪流排進每一天；只點一個，整本就都是那一個。`;
+  hint.textContent = `已選 ${state.kinds.length} 個教案。每張卡片上面是那個教案的範例題，點卡片就選起來，點放大鏡可以看整題。選到的會輪流排進每一天；只選一個，整本就都是那一個。`;
   box.appendChild(hint);
   groups.forEach(g => {
     const col = '#' + DOMAINS[g.dom].color, sec = document.createElement('div'); sec.className = 'kgrp';
@@ -1980,19 +2087,25 @@ function syncKinds() {
       });
       sec.appendChild(gr);
     }
-    const seg = document.createElement('div'); seg.className = 'seg';
+    const seg = document.createElement('div'); seg.className = 'kcards';
     g.items.forEach(x => {
-      const on = state.kinds.includes(x.id), b = document.createElement('button'); b.type = 'button'; b.textContent = x.name; b.setAttribute('aria-pressed', String(on));
-      if (on) b.style.cssText = `background:${col};border-color:${col};color:#fff`;
+      const on = state.kinds.includes(x.id), card = document.createElement('div'); card.className = 'kcard'; card.style.setProperty('--kc', col);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'kpick'; b.setAttribute('aria-pressed', String(on));
+      const th = document.createElement('div'); th.className = 'kthumb'; th._lay = pvOf(x).thumb; b.appendChild(th);
+      const nm = document.createElement('span'); nm.className = 'kname'; nm.innerHTML = '<i>✓</i>'; nm.appendChild(document.createTextNode(x.name)); b.appendChild(nm);
       b.addEventListener('click', () => {
         if (on && state.kinds.length === 1) { toast('至少要留一個教案'); return; }
         state.kinds = on ? state.kinds.filter(id => id !== x.id) : state.kinds.concat(x.id);
-        syncKinds(); later();
+        hidePop(); syncKinds(); later();
       });
-      seg.appendChild(b);
+      const z = document.createElement('button'); z.type = 'button'; z.className = 'kzoom'; z.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg>'; z.title = '放大看整題'; z.setAttribute('aria-label', `放大看「${x.name}」的範例題`);
+      z.addEventListener('click', () => { hidePop(); openPv(x.name, DOMAINS[x.dom].name + '的教案', [x], true); });
+      card.addEventListener('mouseenter', () => showPop(card, x)); card.addEventListener('mouseleave', hidePop);
+      card.appendChild(b); card.appendChild(z); seg.appendChild(card);
     });
     sec.appendChild(seg); box.appendChild(sec);
   });
+  fitThumbs();
 }
 const ck = $('checks');
 PAGE_OPTS.forEach(([k, label]) => {
@@ -2003,7 +2116,7 @@ PAGE_OPTS.forEach(([k, label]) => {
 });
 ['title', 'subtitle', 'org'].forEach(id => $(id).addEventListener('input', later));
 $('reroll').addEventListener('click', () => { state.seed = (state.seed * 1103515245 + 12345) >>> 0; rebuild(); toast('已換一組新題目'); });
-let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawPreview, 200); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawPreview(); fitThumbs(); hidePop(); }, 200); });
 
 /* ===== 下載 ===== */
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2400); }
